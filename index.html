@@ -60,6 +60,30 @@ nav{display:flex;align-items:center;justify-content:center;padding:20px 24px;bor
 .location-input-row input::placeholder{color:var(--light)}
 .loc-add-btn{border:none;background:var(--black);color:var(--white);padding:0 20px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 
+.location-suggestions{
+  display:none;
+  border-top:1px solid var(--border);
+  background:var(--white);
+  max-height:230px;
+  overflow:auto;
+}
+.location-suggestions.show{display:block}
+.location-suggestion{
+  padding:12px 16px;
+  font-size:14px;
+  cursor:pointer;
+  border-bottom:1px solid var(--border);
+}
+.location-suggestion:last-child{border-bottom:none}
+.location-suggestion:hover{background:var(--bg)}
+.location-suggestion small{
+  display:block;
+  color:var(--mid);
+  font-size:12px;
+  margin-top:2px;
+}
+
+
 /* COUNTERS */
 .counter-group{display:flex;flex-direction:column;gap:10px}
 .counter-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1.5px solid var(--border);border-radius:12px;background:var(--white)}
@@ -242,9 +266,10 @@ footer{padding:24px;border-top:1px solid var(--border);display:flex;align-items:
           </div>
           <div class="location-added" id="loc-added"></div>
           <div class="location-input-row">
-            <input type="text" id="loc-input" placeholder="Add a suburb or area…" autocomplete="off">
+            <input type="text" id="loc-input" placeholder="Start typing a suburb, LGA or area…" autocomplete="off">
             <button class="loc-add-btn" onclick="addLocation()">Add</button>
           </div>
+          <div class="location-suggestions" id="loc-suggestions"></div>
         </div>
         <input type="hidden" id="hb-locations">
       </div>
@@ -433,29 +458,300 @@ footer{padding:24px;border-top:1px solid var(--border);display:flex;align-items:
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// ── SUPABASE ─────────────────────────────────────────
+const SUPABASE_URL="https://hgqflxtdzamhedirkwqw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_NXUxySFRZZGb8WtZkIbc7g_h7QFzB6J";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
 // ── LOCATION ──────────────────────────────────────────
 const locationSet=new Set();
+const locationOptions=[
+  'Lower North Shore',
+  'Upper North Shore',
+  'Inner West',
+  'Eastern Suburbs',
+  'Northern Beaches',
+  'North West',
+  'Hills District',
+  'Inner South',
+  'South West',
+  'Sutherland Shire',
+  'Northern Districts',
+  'City Fringe',
+  'Sydney CBD',
+  'Harbourfront',
+  'Waterfront',
+  'North Sydney LGA',
+  'Mosman LGA',
+  'Willoughby LGA',
+  'Lane Cove LGA',
+  'Hunters Hill LGA',
+  'Ryde LGA',
+  'Ku-ring-gai LGA',
+  'Northern Beaches LGA',
+  'Inner West LGA',
+  'Woollahra LGA',
+  'Waverley LGA',
+  'Randwick LGA',
+  'City of Sydney LGA',
+  'Canada Bay LGA',
+  'Bayside LGA',
+  'Georges River LGA',
+  'Sutherland Shire LGA',
+  'Parramatta LGA',
+  'The Hills Shire LGA',
+  'Artarmon',
+  'Cammeray',
+  'Castle Cove',
+  'Castlecrag',
+  'Chatswood',
+  'Chatswood West',
+  'Cremorne',
+  'Cremorne Point',
+  'Crows Nest',
+  'Gladesville',
+  'Greenwich',
+  'Hunters Hill',
+  'Kirribilli',
+  'Kurraba Point',
+  'Lane Cove',
+  'Lane Cove North',
+  'Lane Cove West',
+  'Lavender Bay',
+  'Longueville',
+  'McMahons Point',
+  'Middle Cove',
+  'Milsons Point',
+  'Mosman',
+  'Naremburn',
+  'Neutral Bay',
+  'Neutral Bay Junction',
+  'North Sydney',
+  'Northbridge',
+  'Northwood',
+  'Riverview',
+  'St Leonards',
+  'Waverton',
+  'Willoughby',
+  'Willoughby East',
+  'Willoughby North',
+  'Wollstonecraft',
+  'Woolwich',
+  'Roseville',
+  'Roseville Chase',
+  'Lindfield',
+  'Killara',
+  'Gordon',
+  'Pymble',
+  'Turramurra',
+  'Warrawee',
+  'Wahroonga',
+  'St Ives',
+  'St Ives Chase',
+  'Hornsby',
+  'Asquith',
+  'Waitara',
+  'Pennant Hills',
+  'Beecroft',
+  'Cheltenham',
+  'Abbotsford',
+  'Annandale',
+  'Ashfield',
+  'Balmain',
+  'Balmain East',
+  'Birchgrove',
+  'Camperdown',
+  'Canada Bay',
+  'Chippendale',
+  'Drummoyne',
+  'Dulwich Hill',
+  'Enmore',
+  'Erskineville',
+  'Five Dock',
+  'Forest Lodge',
+  'Glebe',
+  'Haberfield',
+  'Leichhardt',
+  'Lilyfield',
+  'Marrickville',
+  'Newtown',
+  'Petersham',
+  'Pyrmont',
+  'Redfern',
+  'Rodd Point',
+  'Rozelle',
+  'Russell Lea',
+  'Stanmore',
+  'Summer Hill',
+  'Surry Hills',
+  'Ultimo',
+  'Alexandria',
+  'Barangaroo',
+  'Bellevue Hill',
+  'Bondi',
+  'Bondi Beach',
+  'Bondi Junction',
+  'Bronte',
+  'Centennial Park',
+  'Clovelly',
+  'Coogee',
+  'Darling Point',
+  'Darlinghurst',
+  'Dawes Point',
+  'Double Bay',
+  'Edgecliff',
+  'Elizabeth Bay',
+  'Kensington',
+  'Kingsford',
+  'Maroubra',
+  'North Bondi',
+  'Paddington',
+  'Point Piper',
+  'Potts Point',
+  'Queens Park',
+  'Randwick',
+  'Rose Bay',
+  'Rushcutters Bay',
+  'Sydney',
+  'Tamarama',
+  'The Rocks',
+  'Vaucluse',
+  'Watsons Bay',
+  'Waverley',
+  'Woollahra',
+  'Woolloomooloo',
+  'Balgowlah',
+  'Balgowlah Heights',
+  'Clontarf',
+  'Fairlight',
+  'Freshwater',
+  'Manly',
+  'Manly Vale',
+  'Seaforth',
+  'Dee Why',
+  'Curl Curl',
+  'North Curl Curl',
+  'Narrabeen',
+  'Mona Vale',
+  'Avalon Beach',
+  'Palm Beach',
+  'Eastwood',
+  'Epping',
+  'Meadowbank',
+  'Putney',
+  'Ryde',
+  'Tennyson Point',
+  'West Ryde',
+  'Baulkham Hills',
+  'Bella Vista',
+  'Castle Hill',
+  'Cherrybrook',
+  'Dural',
+  'Galston',
+  'Kellyville',
+  'Norwest',
+  'Rouse Hill',
+  'West Pennant Hills',
+  'Blakehurst',
+  'Burraneer',
+  'Caringbah',
+  'Cronulla',
+  'Miranda',
+  'Monterey',
+  'Ramsgate',
+  'Sans Souci',
+  'Sylvania',
+  'Taren Point',
+  'Woolooware'
+];
+
+const locInput=document.getElementById('loc-input');
+const locSuggestions=document.getElementById('loc-suggestions');
+
 function syncLocations(){document.getElementById('hb-locations').value=JSON.stringify([...locationSet])}
-function togglePreset(el,val){
-  if(el.classList.contains('on')){el.classList.remove('on');locationSet.delete(val)}
-  else{el.classList.add('on');locationSet.add(val)}
-  syncLocations();
+
+function normaliseLocation(val){
+  return (val||'').trim().replace(/\s+/g,' ');
 }
-function addLocation(){
-  const input=document.getElementById('loc-input');
-  const val=input.value.trim();
-  if(!val||locationSet.has(val))return;
+
+function addLocationValue(raw){
+  const val=normaliseLocation(raw);
+  if(!val||locationSet.has(val))return false;
   locationSet.add(val);
   const tag=document.createElement('div');
   tag.className='loc-tag';
   tag.innerHTML=val+' <span style="opacity:.55;font-size:15px">×</span>';
   tag.onclick=()=>{locationSet.delete(val);tag.remove();syncLocations()};
   document.getElementById('loc-added').appendChild(tag);
-  input.value='';input.focus();syncLocations();
+  syncLocations();
+  return true;
 }
-document.getElementById('loc-input').addEventListener('keydown',e=>{
-  if(e.key==='Enter'){e.preventDefault();addLocation()}
+
+function togglePreset(el,val){
+  if(el.classList.contains('on')){el.classList.remove('on');locationSet.delete(val)}
+  else{el.classList.add('on');addLocationValue(val)}
+  syncLocations();
+}
+
+function addLocation(){
+  if(addLocationValue(locInput.value)){
+    locInput.value='';
+    hideLocationSuggestions();
+  }
+  locInput.focus();
+}
+
+function hideLocationSuggestions(){
+  locSuggestions.classList.remove('show');
+  locSuggestions.innerHTML='';
+}
+
+function showLocationSuggestions(){
+  const q=locInput.value.trim().toLowerCase();
+  if(q.length<2){hideLocationSuggestions();return}
+
+  const starts=locationOptions.filter(item=>item.toLowerCase().startsWith(q) && !locationSet.has(item));
+  const contains=locationOptions.filter(item=>!item.toLowerCase().startsWith(q) && item.toLowerCase().includes(q) && !locationSet.has(item));
+  const matches=[...starts,...contains].slice(0,10);
+
+  if(!matches.length){hideLocationSuggestions();return}
+
+  locSuggestions.innerHTML=matches.map(item=>`
+    <div class="location-suggestion" data-value="${item}">
+      ${item}<small>Click to add to your brief</small>
+    </div>
+  `).join('');
+
+  locSuggestions.querySelectorAll('.location-suggestion').forEach(el=>{
+    el.addEventListener('mousedown',e=>{
+      e.preventDefault();
+      addLocationValue(el.dataset.value);
+      locInput.value='';
+      hideLocationSuggestions();
+      locInput.focus();
+    });
+  });
+
+  locSuggestions.classList.add('show');
+}
+
+locInput.addEventListener('input',showLocationSuggestions);
+locInput.addEventListener('focus',showLocationSuggestions);
+locInput.addEventListener('blur',()=>setTimeout(hideLocationSuggestions,140));
+locInput.addEventListener('keydown',e=>{
+  const first=locSuggestions.querySelector('.location-suggestion');
+  if(e.key==='Enter'){
+    e.preventDefault();
+    if(first){
+      addLocationValue(first.dataset.value);
+      locInput.value='';
+      hideLocationSuggestions();
+    } else {
+      addLocation();
+    }
+  }
 });
 
 // ── SINGLE SELECT ─────────────────────────────────────
@@ -525,11 +821,76 @@ function toggleConsent(){
 }
 
 // ── SUBMIT ────────────────────────────────────────────
-function submitForm(){
+function cleanText(text){
+  return (text||'').replace(/\s+/g,' ').trim();
+}
+
+function selectedTextsWithin(blockIndex, selector){
+  const block=document.querySelectorAll('.q-block')[blockIndex];
+  if(!block)return [];
+  return [...block.querySelectorAll(selector+'.on')].map(el=>cleanText(el.innerText));
+}
+
+function selectedSingleWithin(blockIndex, selector){
+  const block=document.querySelectorAll('.q-block')[blockIndex];
+  if(!block)return null;
+  const el=block.querySelector(selector+'.on');
+  return el ? cleanText(el.innerText) : null;
+}
+
+async function submitForm(){
   const name=document.getElementById('hb-name').value.trim();
   const email=document.getElementById('hb-email').value.trim();
+  const phone=document.getElementById('hb-phone').value.trim();
+  const submitBtn=document.querySelector('.submit-btn');
+
   if(!name||!email){alert('Please enter your name and email so we can reach you.');return}
   if(!consented){alert('Please tick the box to confirm you\'re happy to be contacted.');return}
+
+  const niceToHave=[];
+  const mustHave=[];
+  Object.entries(featState).forEach(([label,state])=>{
+    if(state===1)niceToHave.push(label);
+    if(state===2)mustHave.push(label);
+  });
+
+  const payload={
+    locations:[...locationSet],
+    property_types:selectedTextsWithin(1,'.chip'),
+    budget:selectedSingleWithin(2,'.budget-chip'),
+    bedrooms:counters.beds || null,
+    bathrooms:counters.baths || null,
+    car_spaces:counters.cars || null,
+    nice_to_have:niceToHave,
+    must_have:mustHave,
+    condition:selectedSingleWithin(5,'.cond-chip'),
+    timeline:selectedSingleWithin(6,'.t-chip'),
+    notes:document.getElementById('free-text').value.trim(),
+    name,
+    email,
+    phone:phone || null,
+    contact_preferences:selectedTextsWithin(8,'.chip'),
+    consent_contact:consented,
+    source_url:window.location.href,
+    user_agent:navigator.userAgent
+  };
+
+  submitBtn.disabled=true;
+  submitBtn.textContent='Submitting…';
+
+  const {error}=await supabaseClient
+    .from('briefs')
+    .insert(payload);
+
+  submitBtn.disabled=false;
+  submitBtn.textContent='Submit my brief →';
+
+  if(error){
+    console.error(error);
+    alert('Something went wrong saving your brief. Please try again.');
+    return;
+  }
+
   document.getElementById('form-body').style.display='none';
   document.getElementById('success-card').style.display='block';
   document.getElementById('form-card').scrollIntoView({behavior:'smooth',block:'start'});
