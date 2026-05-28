@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homebrief.au — One brief, every opportunity</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#111;--mid:#666;--light:#bbb;--border:#E8E8E8;--bg:#F7F6F4;--white:#fff;--green:#1f3d32;--blue:#2563eb;--blue-light:#eff6ff}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;background:var(--white);color:var(--black);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+
+nav{display:flex;align-items:center;justify-content:center;padding:20px 24px;border-bottom:1px solid var(--border)}
+.logo{font-size:17px;font-weight:700;letter-spacing:-0.03em}.logo span{color:var(--mid);font-weight:400}
+
+.hero{padding:52px 24px 44px;border-bottom:1px solid var(--border);text-align:center}
+.hero h1{font-size:clamp(30px,7vw,50px);font-weight:700;letter-spacing:-0.04em;line-height:1.08;margin-bottom:12px}
+.hero-sub{font-size:16px;color:var(--mid);line-height:1.6}
+
+.how{border-bottom:1px solid var(--border)}
+.how-inner{display:grid;grid-template-columns:repeat(3,1fr);max-width:900px;margin:0 auto}
+.how-item{padding:26px 28px;border-right:1px solid var(--border)}
+.how-item:last-child{border-right:none}
+.how-num{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--light);margin-bottom:8px}
+.how-title{font-size:14px;font-weight:700;letter-spacing:-0.01em;margin-bottom:4px}
+.how-desc{font-size:13px;color:var(--mid);line-height:1.6}
+
+.form-section{background:var(--bg);padding:0 0 64px}
+.form-header{padding:36px 24px 20px;max-width:640px;margin:0 auto}
+.form-header h2{font-size:clamp(20px,4vw,26px);font-weight:700;letter-spacing:-0.03em;margin-bottom:8px}
+.form-header p{font-size:15px;color:var(--mid);line-height:1.65}
+.form-card{background:var(--white);border:1px solid var(--border);border-radius:16px;margin:0 16px;padding:24px;max-width:640px}
+@media(min-width:680px){.form-card{margin:0 auto}}
+
+.q-block{padding:22px 0;border-bottom:1px solid var(--border)}
+.q-block:last-of-type{border-bottom:none;padding-bottom:0}
+.q-label{font-size:15px;font-weight:700;letter-spacing:-0.01em;margin-bottom:4px}
+.q-hint{font-size:13px;color:var(--mid);margin-bottom:14px;line-height:1.5}
+
+/* CHIPS */
+.chip-grid{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:11px 18px;border:1.5px solid var(--border);border-radius:100px;font-size:14px;font-weight:500;cursor:pointer;background:var(--white);color:var(--black);transition:all .12s;user-select:none;min-height:44px;display:inline-flex;align-items:center;-webkit-tap-highlight-color:transparent}
+.chip:hover{border-color:#999}
+.chip.on{background:var(--black);color:var(--white);border-color:var(--black)}
+
+/* BUDGET */
+.budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.budget-chip{padding:13px 16px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;background:var(--white);color:var(--black);transition:all .12s;text-align:center;min-height:50px;display:flex;align-items:center;justify-content:center}
+.budget-chip:hover{border-color:#999}
+.budget-chip.on{background:var(--black);color:var(--white);border-color:var(--black)}
+
+/* LOCATION */
+.location-box{border:1.5px solid var(--border);border-radius:12px;overflow:hidden}
+.location-presets{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.location-added{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.location-added:empty{display:none}
+.loc-tag{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;background:var(--black);color:var(--white);border-radius:100px;font-size:13px;font-weight:500;cursor:pointer}
+.location-input-row{display:flex;border-top:1px solid var(--border)}
+.location-input-row input{flex:1;border:none;padding:14px 16px;font-size:15px;font-family:inherit;outline:none;background:var(--white);color:var(--black)}
+.location-input-row input::placeholder{color:var(--light)}
+.loc-add-btn{border:none;background:var(--black);color:var(--white);padding:0 20px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+
+/* COUNTERS */
+.counter-group{display:flex;flex-direction:column;gap:10px}
+.counter-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1.5px solid var(--border);border-radius:12px;background:var(--white)}
+.counter-name{font-size:14px;font-weight:600}
+.counter-sub{font-size:12px;color:var(--mid)}
+.counter-row{display:inline-flex;align-items:center;border:1.5px solid var(--border);border-radius:100px;overflow:hidden;background:var(--white)}
+.counter-btn{width:44px;height:44px;border:none;background:transparent;font-size:20px;font-weight:300;cursor:pointer;color:var(--black);display:flex;align-items:center;justify-content:center;transition:background .1s;flex-shrink:0;font-family:inherit}
+.counter-btn:hover{background:var(--bg)}
+.counter-val{min-width:48px;text-align:center;font-size:15px;font-weight:700;pointer-events:none}
+
+/* FEATURE CARDS — 3-state tap cycle */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:380px){.feat-grid{grid-template-columns:1fr 1fr}}
+
+.feat-card{
+  position:relative;
+  padding:14px 10px 12px;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  cursor:pointer;
+  background:var(--white);
+  text-align:center;
+  transition:border-color .15s, background .15s;
+  user-select:none;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  -webkit-tap-highlight-color:transparent;
+  min-height:80px;justify-content:center;
+}
+.feat-card:hover{border-color:#bbb}
+
+/* state 1 — desirable */
+.feat-card.desirable{
+  border-color:var(--blue);
+  background:var(--blue-light);
+}
+/* state 2 — must have */
+.feat-card.must{
+  border-color:var(--black);
+  background:var(--black);
+  color:var(--white);
+}
+
+.feat-icon{font-size:20px;line-height:1;transition:filter .15s}
+.feat-label{font-size:12px;font-weight:600;line-height:1.3;color:inherit}
+
+.feat-badge{
+  position:absolute;top:6px;right:7px;
+  font-size:9px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;
+  padding:2px 6px;border-radius:100px;
+  opacity:0;transition:opacity .15s;
+  pointer-events:none;
+}
+.feat-card.desirable .feat-badge{
+  opacity:1;background:var(--blue);color:white;
+}
+.feat-card.must .feat-badge{
+  opacity:1;background:white;color:var(--black);
+}
+
+/* LEGEND */
+.feat-legend{display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mid)}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+.legend-dot.d{background:var(--blue)}
+.legend-dot.m{background:var(--black)}
+
+/* CONDITION SCALE */
+.condition-scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cond-chip{
+  padding:12px 8px;border:1.5px solid var(--border);border-radius:10px;
+  font-size:13px;font-weight:600;cursor:pointer;background:var(--white);
+  color:var(--black);transition:all .12s;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  min-height:64px;justify-content:center;
+}
+.cond-chip:hover{border-color:#999}
+.cond-chip.on{background:var(--black);color:var(--white);border-color:var(--black)}
+.cond-chip .cond-icon{font-size:18px}
+.cond-chip .cond-label{font-size:12px;font-weight:600;line-height:1.2}
+
+/* TIMELINE */
+.timeline-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t-chip{padding:16px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;background:var(--white);color:var(--black);transition:all .12s;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;-webkit-tap-highlight-color:transparent}
+.t-chip small{font-size:12px;font-weight:400;color:var(--mid)}
+.t-chip.on{background:var(--black);color:var(--white);border-color:var(--black)}
+.t-chip.on small{color:rgba(255,255,255,.6)}
+
+/* CONTACT */
+.contact-fields{display:flex;flex-direction:column;gap:12px}
+.field-label{font-size:13px;font-weight:600;color:var(--black);margin-bottom:5px;display:block}
+.field-label span{color:var(--light);font-weight:400}
+input[type=text],input[type=email],input[type=tel]{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:16px;font-family:inherit;color:var(--black);background:var(--white);outline:none;transition:border-color .15s;-webkit-appearance:none}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus{border-color:#999}
+
+/* CONSENT */
+.consent-row{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.consent-box{width:22px;height:22px;border:1.5px solid var(--border);border-radius:5px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.consent-box.on{background:var(--black);border-color:var(--black)}
+.consent-box.on::after{content:'';width:5px;height:9px;border-right:2px solid white;border-bottom:2px solid white;transform:rotate(45deg) translate(-1px,-1px);display:block}
+.consent-text{font-size:13px;color:var(--mid);line-height:1.6}
+
+.submit-btn{width:100%;margin-top:20px;padding:18px;background:var(--green);color:var(--white);border:none;border-radius:100px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .15s;box-shadow:0 8px 24px rgba(31,61,50,.2)}
+.submit-btn:hover{opacity:.9}
+.submit-note{text-align:center;margin-top:12px;font-size:13px;color:var(--light)}
+
+.success-card{text-align:center;padding:48px 24px;display:none}
+.success-icon{font-size:44px;margin-bottom:16px}
+.success-card h3{font-size:22px;font-weight:700;letter-spacing:-0.03em;margin-bottom:10px}
+.success-card p{font-size:15px;color:var(--mid);line-height:1.7;max-width:300px;margin:0 auto 24px}
+.success-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.success-tag{font-size:12px;padding:6px 14px;border-radius:100px;background:var(--bg);color:var(--mid);border:1px solid var(--border)}
+
+footer{padding:24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:13px;color:var(--light);text-decoration:none}
+.footer-links a:hover{color:var(--black)}
+
+@media(max-width:560px){
+  .how-inner{grid-template-columns:1fr}
+  .how-item{border-right:none;border-bottom:1px solid var(--border);padding:18px 24px}
+  .how-item:last-child{border-bottom:none}
+  .condition-scale{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">home<span>brief</span>.au</span>
+</nav>
+
+<div class="hero">
+  <h1>One brief,<br>every opportunity.</h1>
+  <p class="hero-sub">On market, off market, and coming soon.</p>
+</div>
+
+<div class="how">
+  <div class="how-inner">
+    <div class="how-item">
+      <div class="how-num">01</div>
+      <div class="how-title">Tell us what you want</div>
+      <p class="how-desc">Submit your brief once and we do the searching.</p>
+    </div>
+    <div class="how-item">
+      <div class="how-num">02</div>
+      <div class="how-title">Set your preferences</div>
+      <p class="how-desc">Choose how and when you hear from us.</p>
+    </div>
+    <div class="how-item">
+      <div class="how-num">03</div>
+      <div class="how-title">Seize the opportunity</div>
+      <p class="how-desc">Review your matches and act before the market does.</p>
+    </div>
+  </div>
+</div>
+
+<div class="form-section">
+  <div class="form-header">
+    <h2>Your buyer brief</h2>
+    <p>Tell us what you're looking for. Your brief is matched against properties — including ones that never get publicly listed. Your contact details stay private.</p>
+  </div>
+
+  <div class="form-card" id="form-card">
+    <div id="form-body">
+
+      <!-- LOCATION -->
+      <div class="q-block">
+        <div class="q-label">Where are you looking?</div>
+        <div class="q-hint">Tap an area, or type your own suburb or region.</div>
+        <div class="location-box">
+          <div class="location-presets">
+            <div class="chip" onclick="togglePreset(this,'Lower North Shore')">Lower North Shore</div>
+            <div class="chip" onclick="togglePreset(this,'Inner West')">Inner West</div>
+            <div class="chip" onclick="togglePreset(this,'Eastern Suburbs')">Eastern Suburbs</div>
+            <div class="chip" onclick="togglePreset(this,'Northern Beaches')">Northern Beaches</div>
+            <div class="chip" onclick="togglePreset(this,'North West')">North West</div>
+            <div class="chip" onclick="togglePreset(this,'Hills District')">Hills District</div>
+            <div class="chip" onclick="togglePreset(this,'Inner South')">Inner South</div>
+            <div class="chip" onclick="togglePreset(this,'South West')">South West</div>
+          </div>
+          <div class="location-added" id="loc-added"></div>
+          <div class="location-input-row">
+            <input type="text" id="loc-input" placeholder="Add a suburb or area…" autocomplete="off">
+            <button class="loc-add-btn" onclick="addLocation()">Add</button>
+          </div>
+        </div>
+        <input type="hidden" id="hb-locations">
+      </div>
+
+      <!-- PROPERTY TYPE -->
+      <div class="q-block">
+        <div class="q-label">What kind of home?</div>
+        <div class="q-hint">Choose all that work for you.</div>
+        <div class="chip-grid">
+          <div class="chip" onclick="this.classList.toggle('on')">House</div>
+          <div class="chip" onclick="this.classList.toggle('on')">Apartment</div>
+          <div class="chip" onclick="this.classList.toggle('on')">Townhouse</div>
+          <div class="chip" onclick="this.classList.toggle('on')">Semi-detached</div>
+          <div class="chip" onclick="this.classList.toggle('on')">Duplex</div>
+          <div class="chip" onclick="this.classList.toggle('on')">Villa</div>
+          <div class="chip" onclick="this.classList.toggle('on')">Land only</div>
+          <div class="chip" onclick="this.classList.toggle('on')">Open to anything</div>
+        </div>
+      </div>
+
+      <!-- BUDGET -->
+      <div class="q-block">
+        <div class="q-label">How much are you looking to spend?</div>
+        <div class="q-hint">Your maximum — we'll search below this.</div>
+        <div class="budget-grid">
+          <div class="budget-chip" onclick="singleInParent(this)">Under $1m</div>
+          <div class="budget-chip" onclick="singleInParent(this)">$1m – $1.5m</div>
+          <div class="budget-chip" onclick="singleInParent(this)">$1.5m – $2m</div>
+          <div class="budget-chip" onclick="singleInParent(this)">$2m – $3m</div>
+          <div class="budget-chip" onclick="singleInParent(this)">$3m – $5m</div>
+          <div class="budget-chip" onclick="singleInParent(this)">$5m – $8m</div>
+          <div class="budget-chip" onclick="singleInParent(this)">$8m – $15m</div>
+          <div class="budget-chip" onclick="singleInParent(this)">$15m – $30m</div>
+          <div class="budget-chip" onclick="singleInParent(this)">$30m – $50m</div>
+          <div class="budget-chip" onclick="singleInParent(this)">$50m+</div>
+        </div>
+      </div>
+
+      <!-- THE BASICS -->
+      <div class="q-block">
+        <div class="q-label">The basics</div>
+        <div class="q-hint">Set a minimum for each. We'll show you anything at or above.</div>
+        <div class="counter-group">
+          <div class="counter-item">
+            <div><div class="counter-name">Bedrooms</div><div class="counter-sub">Minimum</div></div>
+            <div class="counter-row">
+              <button class="counter-btn" onclick="dec('beds')">−</button>
+              <div class="counter-val" id="beds-val">Any</div>
+              <button class="counter-btn" onclick="inc('beds')">+</button>
+            </div>
+          </div>
+          <div class="counter-item">
+            <div><div class="counter-name">Bathrooms</div><div class="counter-sub">Minimum</div></div>
+            <div class="counter-row">
+              <button class="counter-btn" onclick="dec('baths')">−</button>
+              <div class="counter-val" id="baths-val">Any</div>
+              <button class="counter-btn" onclick="inc('baths')">+</button>
+            </div>
+          </div>
+          <div class="counter-item">
+            <div><div class="counter-name">Car spaces</div><div class="counter-sub">Minimum</div></div>
+            <div class="counter-row">
+              <button class="counter-btn" onclick="dec('cars')">−</button>
+              <div class="counter-val" id="cars-val">Any</div>
+              <button class="counter-btn" onclick="inc('cars')">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WISH LIST -->
+      <div class="q-block">
+        <div class="q-label">Your wish list</div>
+        <div class="q-hint">Tap once for <span style="color:var(--blue);font-weight:600">nice to have</span>, twice for <span style="color:var(--black);font-weight:600">must have</span>. Tap again to clear.</div>
+        <div class="feat-legend">
+          <div class="legend-item"><div class="legend-dot d"></div>Nice to have</div>
+          <div class="legend-item"><div class="legend-dot m"></div>Must have</div>
+        </div>
+        <div class="feat-grid" id="feat-grid"></div>
+      </div>
+
+      <!-- CONDITION -->
+      <div class="q-block">
+        <div class="q-label">Property condition</div>
+        <div class="q-hint">What are you open to? Pick one.</div>
+        <div class="condition-scale">
+          <div class="cond-chip" onclick="singleInParent(this)">
+            <div class="cond-icon">✨</div>
+            <div class="cond-label">Move in ready</div>
+          </div>
+          <div class="cond-chip" onclick="singleInParent(this)">
+            <div class="cond-icon">🖌️</div>
+            <div class="cond-label">Cosmetic work only</div>
+          </div>
+          <div class="cond-chip" onclick="singleInParent(this)">
+            <div class="cond-icon">🔨</div>
+            <div class="cond-label">Fixer upper</div>
+          </div>
+          <div class="cond-chip" onclick="singleInParent(this)">
+            <div class="cond-icon">🏗️</div>
+            <div class="cond-label">Knock down</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="q-block">
+        <div class="q-label">How soon are you looking to buy?</div>
+        <div class="q-hint">This helps us prioritise your brief with agents.</div>
+        <div class="timeline-grid">
+          <div class="t-chip" onclick="singleInParent(this)">Ready now<small>Finance sorted</small></div>
+          <div class="t-chip" onclick="singleInParent(this)">1–3 months<small>Getting close</small></div>
+          <div class="t-chip" onclick="singleInParent(this)">3–6 months<small>Doing my research</small></div>
+          <div class="t-chip" onclick="singleInParent(this)">Just exploring<small>No rush</small></div>
+        </div>
+      </div>
+
+      <!-- FREE TEXT -->
+      <div class="q-block">
+        <div class="q-label">Anything else? <span style="font-weight:400;color:var(--light)">Optional</span></div>
+        <div class="q-hint">School catchment, street preference, anything specific that matters to you.</div>
+        <textarea id="free-text" style="width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:15px;font-family:inherit;color:var(--black);background:var(--white);outline:none;resize:vertical;min-height:88px;line-height:1.6;transition:border-color .15s;-webkit-appearance:none" placeholder="e.g. Must be in a specific school catchment. Prefer a quiet street. Happy to wait for the right property…" onfocus="this.style.borderColor='#999'" onblur="this.style.borderColor='var(--border)'"></textarea>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="q-block">
+        <div class="q-label">How do we reach you?</div>
+        <div class="q-hint">Your contact details are kept private. Agents see your brief — not who you are.</div>
+        <div class="contact-fields">
+          <div>
+            <label class="field-label" for="hb-name">Name</label>
+            <input type="text" id="hb-name" placeholder="Your name" autocomplete="name">
+          </div>
+          <div>
+            <label class="field-label" for="hb-email">Email</label>
+            <input type="email" id="hb-email" placeholder="you@email.com" autocomplete="email">
+          </div>
+          <div>
+            <label class="field-label" for="hb-phone">Mobile <span>(optional)</span></label>
+            <input type="tel" id="hb-phone" placeholder="Your mobile number" autocomplete="tel">
+          </div>
+        </div>
+        <div style="margin-top:20px">
+          <div class="q-label" style="margin-bottom:4px">How would you like to hear from us?</div>
+          <div class="q-hint">Choose all that apply.</div>
+          <div class="chip-grid">
+            <div class="chip" onclick="this.classList.toggle('on')">Email</div>
+            <div class="chip" onclick="this.classList.toggle('on')">SMS</div>
+            <div class="chip" onclick="this.classList.toggle('on')">Phone call</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONSENT + SUBMIT -->
+      <div class="q-block">
+        <div class="consent-row" onclick="toggleConsent()">
+          <div class="consent-box" id="consent-box"></div>
+          <div class="consent-text">I'm happy to be contacted about matching properties. I understand my brief may be shared with relevant agents — without my personal contact details. I can update or remove my brief at any time.</div>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">Submit my brief →</button>
+        <p class="submit-note">Free for buyers · No obligation · No spam</p>
+      </div>
+
+    </div>
+
+    <div class="success-card" id="success-card">
+      <div class="success-icon">✓</div>
+      <h3>Brief submitted</h3>
+      <p>We're matching your brief now. Expect your first opportunities within 48 hours.</p>
+      <div class="success-tags">
+        <span class="success-tag">On market</span>
+        <span class="success-tag">Off market</span>
+        <span class="success-tag">Coming soon</span>
+        <span class="success-tag">Pre-list</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="logo">home<span>brief</span>.au</span>
+  <p style="font-size:13px;color:var(--light)">Residential property search · Free for buyers</p>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </div>
+</footer>
+
+<script>
+// ── LOCATION ──────────────────────────────────────────
+const locationSet=new Set();
+function syncLocations(){document.getElementById('hb-locations').value=JSON.stringify([...locationSet])}
+function togglePreset(el,val){
+  if(el.classList.contains('on')){el.classList.remove('on');locationSet.delete(val)}
+  else{el.classList.add('on');locationSet.add(val)}
+  syncLocations();
+}
+function addLocation(){
+  const input=document.getElementById('loc-input');
+  const val=input.value.trim();
+  if(!val||locationSet.has(val))return;
+  locationSet.add(val);
+  const tag=document.createElement('div');
+  tag.className='loc-tag';
+  tag.innerHTML=val+' <span style="opacity:.55;font-size:15px">×</span>';
+  tag.onclick=()=>{locationSet.delete(val);tag.remove();syncLocations()};
+  document.getElementById('loc-added').appendChild(tag);
+  input.value='';input.focus();syncLocations();
+}
+document.getElementById('loc-input').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();addLocation()}
+});
+
+// ── SINGLE SELECT ─────────────────────────────────────
+function singleInParent(el){
+  const sel=el.classList.contains('on');
+  el.parentElement.querySelectorAll('.budget-chip,.t-chip,.cond-chip').forEach(c=>c.classList.remove('on'));
+  if(!sel)el.classList.add('on');
+}
+
+// ── COUNTERS ──────────────────────────────────────────
+const counters={beds:0,baths:0,cars:0};
+function displayCounter(k){
+  document.getElementById(k+'-val').textContent=counters[k]===0?'Any':counters[k]+'+';
+}
+function inc(k){counters[k]=Math.min(counters[k]+1,10);displayCounter(k)}
+function dec(k){counters[k]=Math.max(counters[k]-1,0);displayCounter(k)}
+
+// ── FEATURE CARDS ─────────────────────────────────────
+const features=[
+  {icon:'🌊',label:'Views'},
+  {icon:'🏊',label:'Pool'},
+  {icon:'🌿',label:'Yard'},
+  {icon:'💼',label:'Home office'},
+  {icon:'⛵',label:'Boating facilities'},
+  {icon:'🏠',label:'Studio / self-contained'},
+  {icon:'☀️',label:'North-facing'},
+  {icon:'🚶',label:'Walk to shops'},
+  {icon:'🚆',label:'Close to transport'},
+  {icon:'🏫',label:'School catchment'},
+  {icon:'🔒',label:'Private & quiet'},
+  {icon:'🌴',label:'Large land'},
+];
+const featState={};
+const grid=document.getElementById('feat-grid');
+features.forEach(f=>{
+  featState[f.label]=0; // 0=off, 1=desirable, 2=must
+  const card=document.createElement('div');
+  card.className='feat-card';
+  card.innerHTML=`
+    <div class="feat-badge" id="badge-${f.label.replace(/\W/g,'_')}">●</div>
+    <div class="feat-icon">${f.icon}</div>
+    <div class="feat-label">${f.label}</div>`;
+  card.addEventListener('click',()=>cycleFeat(card,f.label));
+  grid.appendChild(card);
+});
+
+function cycleFeat(card,label){
+  const key=label.replace(/\W/g,'_');
+  const badge=document.getElementById('badge-'+key);
+  featState[label]=(featState[label]+1)%3;
+  card.classList.remove('desirable','must');
+  badge.textContent='';
+  if(featState[label]===1){
+    card.classList.add('desirable');
+    badge.textContent='Nice to have';
+  } else if(featState[label]===2){
+    card.classList.add('must');
+    badge.textContent='Must have';
+  }
+}
+
+// ── CONSENT ───────────────────────────────────────────
+let consented=false;
+function toggleConsent(){
+  consented=!consented;
+  document.getElementById('consent-box').classList.toggle('on',consented);
+}
+
+// ── SUBMIT ────────────────────────────────────────────
+function submitForm(){
+  const name=document.getElementById('hb-name').value.trim();
+  const email=document.getElementById('hb-email').value.trim();
+  if(!name||!email){alert('Please enter your name and email so we can reach you.');return}
+  if(!consented){alert('Please tick the box to confirm you\'re happy to be contacted.');return}
+  document.getElementById('form-body').style.display='none';
+  document.getElementById('success-card').style.display='block';
+  document.getElementById('form-card').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
