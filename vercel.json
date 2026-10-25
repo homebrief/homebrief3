@@ -1,0 +1,10 @@
+
+{
+  "redirects": [
+    {
+      "source": "/60abingdon",
+      "destination": "https://homebrief.au/",
+      "permanent": false
+    }
+  ]
+}
