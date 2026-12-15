@@ -1,12 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Homebrief.au — One brief, every opportunity</title>
+<meta name="description" content="Submit one buyer brief for Sydney property. Tell us your areas, budget and must-haves and we'll let you know when something suitable comes up, on market or off. Free for buyers.">
+<link rel="canonical" href="https://homebrief.au/">
+<meta name="theme-color" content="#1f3d32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Homebrief.au">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Homebrief.au — One brief, every opportunity">
+<meta property="og:description" content="Submit one buyer brief for Sydney property. We'll let you know when something suitable comes up, on market or off.">
+<meta property="og:url" content="https://homebrief.au/">
+<meta property="og:image" content="https://homebrief.au/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Homebrief.au: one brief, every opportunity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Homebrief.au — One brief, every opportunity">
+<meta name="twitter:description" content="Submit one buyer brief for Sydney property. We'll let you know when something suitable comes up.">
+<meta name="twitter:image" content="https://homebrief.au/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Homebrief.au","url":"https://homebrief.au/","description":"Buyer briefs for Sydney property."}</script>
 <style>
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#111;--mid:#666;--light:#bbb;--border:#E8E8E8;--bg:#F7F6F4;--white:#fff;--green:#1f3d32;--blue:#2563eb;--blue-light:#eff6ff}
+:root{--black:#111;--mid:#666;--light:#767676;--border:#E8E8E8;--bg:#F7F6F4;--white:#fff;--green:#1f3d32;--blue:#2563eb;--blue-light:#eff6ff}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;background:var(--white);color:var(--black);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 
@@ -207,105 +227,239 @@ footer{padding:24px;border-top:1px solid var(--border);display:flex;align-items:
   .how-item:last-child{border-bottom:none}
   .condition-scale{grid-template-columns:1fr 1fr}
 }
+
+/* ---- v2 additions: accessibility, validation, new fields ---- */
+button{font-family:inherit;color:inherit;-webkit-appearance:none;appearance:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--black);color:#fff;padding:10px 14px;z-index:10}
+.skip:focus{left:8px;top:8px}
+button.chip,button.budget-chip,button.cond-chip,button.t-chip,button.feat-card,button.loc-tag{font-family:inherit}
+button.chip{font-size:14px;font-weight:500}
+button.t-chip{font-size:14px}
+button.loc-tag{border:none;font-size:13px}
+.loc-tag .x{opacity:.8;font-size:15px}
+.hero-sub{max-width:520px;margin:0 auto}
+.req{color:#b42318;font-weight:600}
+.opt-tag{color:var(--mid);font-weight:400}
+.budget-selects{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:420px){.budget-selects{grid-template-columns:1fr}}
+select{width:100%;padding:14px 40px 14px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:16px;font-family:inherit;color:var(--black);background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 16px center;-webkit-appearance:none;appearance:none;outline:none}
+select:focus{border-color:#999}
+select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.sub-q{margin-top:18px}
+.sub-q:first-of-type{margin-top:0}
+.sub-q .field-label{margin-bottom:8px}
+input[type=text],input[type=email],input[type=tel]{border-color:#c9c9c9}
+select,#free-text{border-color:#c9c9c9}
+.invalid,input.invalid,select.invalid{border-color:#b42318!important}
+.err{color:#b42318;font-size:13px;line-height:1.4;margin-top:6px;min-height:0}
+.err:empty{display:none}
+.chip-grid.invalid-group{outline:1.5px solid #b42318;outline-offset:6px;border-radius:12px}
+.field-label span,.q-hint{color:var(--mid)}
+.field-help{font-size:12px;color:var(--mid);margin-top:4px}
+.consents{display:flex;flex-direction:column;gap:14px}
+.consent-item{display:flex;gap:12px;align-items:flex-start}
+.consent-item input[type=checkbox]{width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:#111;cursor:pointer}
+.consent-item label{font-size:13px;color:var(--mid);line-height:1.6;cursor:pointer}
+.consent-item label strong{color:var(--black);font-weight:600}
+.consent-item label a{color:var(--black)}
+.submit-btn:disabled{opacity:.7;cursor:progress}
+.form-status{margin-top:14px;font-size:14px;text-align:center;color:var(--mid);min-height:0}
+.form-status:empty{display:none}
+.form-status.error{color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:10px;padding:12px 14px;text-align:left}
+.submit-note{color:var(--mid)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.success-card{padding:36px 8px}
+.success-icon{width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;font-size:26px;line-height:52px;margin:0 auto 16px}
+.success-card h3{outline:none}
+.success-card p{max-width:420px}
+.next{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px 16px;max-width:460px;margin:0 auto 22px;font-size:14px;color:var(--black);text-align:left}
+.next strong{display:block;margin-bottom:2px}
+.summary{max-width:460px;margin:0 auto;text-align:left;border-top:1px solid var(--border)}
+.summary-row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px}
+.summary-row dt{color:var(--mid)}
+.summary-row dd{margin:0;color:var(--black);overflow-wrap:anywhere}
+.summary-note{max-width:460px;margin:18px auto 0;font-size:13px;color:var(--mid);text-align:left}
+.footer-links a{color:var(--mid)}
+.legal{max-width:680px;margin:0 auto;padding:32px 20px 64px}
+.legal h1{font-size:clamp(26px,5vw,34px);letter-spacing:-0.03em;margin-bottom:6px}
+.legal h2{font-size:18px;letter-spacing:-0.02em;margin:28px 0 8px}
+.legal p,.legal li{font-size:15px;color:#333;line-height:1.7;margin-bottom:10px}
+.legal ul{padding-left:22px;margin-bottom:10px}
+.legal .meta{color:var(--mid);font-size:14px;margin-bottom:20px}
+.legal a{color:var(--black)}
+.ph{background:#fff7d6;padding:0 4px;border-radius:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- AREA PICKER BY REGION ---- */
+.location-presets{display:block;padding:6px 0}
+.region{border-bottom:1px solid var(--border)}
+.region:last-child{border-bottom:none}
+.region-head{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px;background:none;border:none;cursor:pointer;text-align:left;min-height:48px;font-size:15px;font-weight:600;color:var(--black)}
+.region-head:hover{background:var(--bg)}
+.region-name{flex:1}
+.region-count{font-size:12px;font-weight:600;color:var(--mid);background:var(--bg);border:1px solid var(--border);border-radius:100px;padding:2px 9px}
+.region-count.has{background:var(--black);color:#fff;border-color:var(--black)}
+.region-caret{width:9px;height:9px;border-right:2px solid var(--mid);border-bottom:2px solid var(--mid);transform:rotate(45deg);transition:transform .15s;margin:0 4px 3px 0}
+.region-head[aria-expanded="true"] .region-caret{transform:rotate(-135deg);margin-bottom:-3px}
+.region-body{padding:2px 14px 14px}
+.region-body[hidden]{display:none}
+.region-actions{display:flex;gap:14px;margin-bottom:10px}
+.region-all{background:none;border:none;padding:6px 0;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--black);min-height:36px}
+.region-chips .chip{padding:9px 15px;font-size:14px}
+.region-other{padding:12px 14px 6px}
+.region-other-label{font-size:12px;color:var(--mid);margin-bottom:8px}
+
+/* ---- BUDGET RANGE SLIDER (dual handle) ---- */
+.budget-slider-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:2px}
+.budget-live{font-size:clamp(22px,6vw,28px);font-weight:700;letter-spacing:-0.03em;color:var(--black);font-variant-numeric:tabular-nums}
+.budget-ends{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--mid);margin-top:6px}
+.budget-ends span strong{display:block;font-size:13px;color:var(--black);font-weight:600}
+.rs{position:relative;height:52px;margin:10px 18px 0;touch-action:none}
+.rs-track{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:100px;background:#e3e1dd}
+.rs-fill{position:absolute;top:50%;height:6px;margin-top:-3px;border-radius:100px;background:var(--black)}
+.rs-thumb{position:absolute;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--white);border:2.5px solid var(--black);box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center}
+.rs-thumb::after{content:'';width:10px;height:14px;border-left:2px solid #bbb;border-right:2px solid #bbb}
+.rs-thumb:active{cursor:grabbing;transform:scale(1.06)}
+.rs-thumb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.rs-thumb.on-top{z-index:3}
+.budget-ticks{position:relative;height:18px;margin:0 18px 4px;font-size:11px;color:var(--light)}
+.budget-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.budget-exact-toggle{background:none;border:none;padding:8px 0;margin-top:8px;font-size:13px;font-weight:600;color:var(--black);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.budget-exact{margin-top:4px}
+.budget-exact[hidden]{display:none}
+.budget-exact input{width:100%;padding:14px 16px;border:1.5px solid #c9c9c9;border-radius:10px;font-size:16px;font-family:inherit;color:var(--black);background:var(--white);outline:none}
+.budget-exact-note{font-size:12px;color:var(--mid);margin-top:8px}
+
+/* ---- SOLD-SIGN SUPPORT ---- */
+.sold-badge{display:inline-block;background:#b42318;color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;padding:6px 12px;border-radius:100px;margin-bottom:12px}
+.sold-photo{margin:0;background:#eee}
+.sold-photo picture,.sold-photo img{display:block;width:100%}
+.sold-photo img{aspect-ratio:4/3;object-fit:cover}
+.sold-info{max-width:640px;margin:0 auto;padding:26px 24px 30px;border-bottom:1px solid var(--border)}
+.sold-addr{font-size:clamp(24px,5.5vw,36px);font-weight:700;letter-spacing:-0.035em;line-height:1.12;margin-bottom:6px}
+.sold-meta{font-size:15px;color:var(--mid);margin-bottom:16px}
+.sold-price{font-size:18px;font-weight:700;margin-bottom:14px}
+.sold-specs{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:0;font-size:14px;color:var(--black)}
+.sold-specs li{display:flex;align-items:center;gap:6px}
+.sold-specs strong{font-weight:700}
+.sold-hero{padding:40px 24px 36px;text-align:center;border-bottom:1px solid var(--border)}
+.sold-hero h1{font-size:clamp(28px,6.5vw,46px);font-weight:700;letter-spacing:-0.04em;line-height:1.1;margin-bottom:12px}
+.sold-hero p{font-size:16px;color:var(--mid);line-height:1.6;max-width:540px;margin:0 auto}
+.prefill-note{font-size:12px;color:var(--mid);margin-top:8px}
 </style>
 </head>
 <body>
 
+<a class="skip" href="#brief">Skip to the form</a>
 <nav>
-  <span class="logo">home<span>brief</span>.au</span>
+  <a class="logo" href="/" style="text-decoration:none;color:inherit" aria-label="homebrief.au home">home<span>brief</span>.au</a>
 </nav>
 
+<main>
+<div id="sold-top" hidden>
+  <figure class="sold-photo" id="sold-photo" hidden>
+    <picture><source id="sold-img-webp" type="image/webp"><img id="sold-img" src="" alt="" width="1200" height="900" fetchpriority="high"></picture>
+  </figure>
+  <section class="sold-info" id="sold-info" aria-labelledby="sold-addr">
+    <div class="sold-badge">SOLD</div>
+    <h2 class="sold-addr" id="sold-addr"></h2>
+    <p class="sold-meta" id="sold-meta"></p>
+    <p class="sold-price" id="sold-price" hidden></p>
+    <ul class="sold-specs" id="sold-specs"></ul>
+  </section>
+</div>
 <div class="hero">
   <h1>One brief,<br>every opportunity.</h1>
-  <p class="hero-sub">On market, off market, and coming soon.</p>
+  <p class="hero-sub">Tell us what you're looking for once. We'll let you know when something suitable comes up, on market or off.</p>
 </div>
 
 <div class="how">
   <div class="how-inner">
     <div class="how-item">
       <div class="how-num">01</div>
-      <div class="how-title">Tell us what you want</div>
-      <p class="how-desc">Submit your brief once and we do the searching.</p>
+      <h2 class="how-title">Tell us what you want</h2>
+      <p class="how-desc">Submit your brief once. It takes about two minutes.</p>
     </div>
     <div class="how-item">
       <div class="how-num">02</div>
-      <div class="how-title">Set your preferences</div>
-      <p class="how-desc">Choose how and when you hear from us.</p>
+      <h2 class="how-title">Choose how we reach you</h2>
+      <p class="how-desc">Pick email, SMS or a call, and who may see your brief.</p>
     </div>
     <div class="how-item">
       <div class="how-num">03</div>
-      <div class="how-title">Seize the opportunity</div>
-      <p class="how-desc">Review your matches and act before the market does.</p>
+      <h2 class="how-title">Hear about suitable homes</h2>
+      <p class="how-desc">We'll get in touch when we come across something that fits.</p>
     </div>
   </div>
 </div>
 
-<div class="form-section">
+<div class="form-section" id="brief">
   <div class="form-header">
-    <h2>Your buyer brief</h2>
-    <p>Tell us what you're looking for. Your brief is matched against properties — including ones that never get publicly listed. Your contact details stay private.</p>
+    <h2 id="form-title">Your buyer brief</h2>
+    <p>Tell us what you're looking for. Agents only ever see your brief if you choose to share it, and never your contact details. Fields marked <span class="req">*</span> are required.</p>
   </div>
 
   <div class="form-card" id="form-card">
+    <form id="brief-form" novalidate autocomplete="on">
     <div id="form-body">
 
       <!-- LOCATION -->
-      <div class="q-block">
-        <div class="q-label">Where are you looking?</div>
-        <div class="q-hint">Tap an area, or type your own suburb or region.</div>
-        <div class="location-box">
-          <div class="location-presets">
-            <div class="chip" onclick="togglePreset(this,'Lower North Shore')">Lower North Shore</div>
-            <div class="chip" onclick="togglePreset(this,'Inner West')">Inner West</div>
-            <div class="chip" onclick="togglePreset(this,'Eastern Suburbs')">Eastern Suburbs</div>
-            <div class="chip" onclick="togglePreset(this,'Northern Beaches')">Northern Beaches</div>
-            <div class="chip" onclick="togglePreset(this,'North West')">North West</div>
-            <div class="chip" onclick="togglePreset(this,'Hills District')">Hills District</div>
-            <div class="chip" onclick="togglePreset(this,'Inner South')">Inner South</div>
-            <div class="chip" onclick="togglePreset(this,'South West')">South West</div>
-          </div>
-          <div class="location-added" id="loc-added"></div>
+      <div class="q-block" id="blk-location">
+        <div class="q-label" id="lbl-loc">Where are you looking?</div>
+        <div class="q-hint">Open a region and tap the suburbs you like, across as many regions as you want. You can also type your own suburb or area.</div>
+        <div class="location-box" role="group" aria-labelledby="lbl-loc">
+          <div class="location-presets" id="loc-presets"></div>
+          <div class="location-added" id="loc-added" aria-live="polite"></div>
           <div class="location-input-row">
-            <input type="text" id="loc-input" placeholder="Start typing a suburb, LGA or area…" autocomplete="off">
-            <button class="loc-add-btn" onclick="addLocation()">Add</button>
+            <input type="text" id="loc-input" placeholder="Start typing a suburb, LGA or area…" autocomplete="off" aria-label="Add a suburb, LGA or area" maxlength="60">
+            <button type="button" class="loc-add-btn" id="loc-add">Add</button>
           </div>
           <div class="location-suggestions" id="loc-suggestions"></div>
         </div>
-        <input type="hidden" id="hb-locations">
+        <div class="err" id="err-locations" role="alert"></div>
       </div>
 
       <!-- PROPERTY TYPE -->
       <div class="q-block">
-        <div class="q-label">What kind of home?</div>
+        <div class="q-label" id="lbl-type">What kind of home?</div>
         <div class="q-hint">Choose all that work for you.</div>
-        <div class="chip-grid">
-          <div class="chip" onclick="this.classList.toggle('on')">House</div>
-          <div class="chip" onclick="this.classList.toggle('on')">Apartment</div>
-          <div class="chip" onclick="this.classList.toggle('on')">Townhouse</div>
-          <div class="chip" onclick="this.classList.toggle('on')">Semi-detached</div>
-          <div class="chip" onclick="this.classList.toggle('on')">Duplex</div>
-          <div class="chip" onclick="this.classList.toggle('on')">Villa</div>
-          <div class="chip" onclick="this.classList.toggle('on')">Land only</div>
-          <div class="chip" onclick="this.classList.toggle('on')">Open to anything</div>
-        </div>
+        <div class="chip-grid" role="group" aria-labelledby="lbl-type" data-group="property_types" data-multi="1"></div>
       </div>
 
       <!-- BUDGET -->
-      <div class="q-block">
-        <div class="q-label">How much are you looking to spend?</div>
-        <div class="q-hint">Your maximum — we'll search below this.</div>
-        <div class="budget-grid">
-          <div class="budget-chip" onclick="singleInParent(this)">Under $1m</div>
-          <div class="budget-chip" onclick="singleInParent(this)">$1m – $1.5m</div>
-          <div class="budget-chip" onclick="singleInParent(this)">$1.5m – $2m</div>
-          <div class="budget-chip" onclick="singleInParent(this)">$2m – $3m</div>
-          <div class="budget-chip" onclick="singleInParent(this)">$3m – $5m</div>
-          <div class="budget-chip" onclick="singleInParent(this)">$5m – $8m</div>
-          <div class="budget-chip" onclick="singleInParent(this)">$8m – $15m</div>
-          <div class="budget-chip" onclick="singleInParent(this)">$15m – $30m</div>
-          <div class="budget-chip" onclick="singleInParent(this)">$30m – $50m</div>
-          <div class="budget-chip" onclick="singleInParent(this)">$50m+</div>
+      <div class="q-block" id="blk-budget">
+        <div class="q-label">What's your budget?</div>
+        <div class="q-hint" id="hint-budget">Drag the two handles to set your minimum and maximum, or tap a handle and use the arrow keys.</div>
+        <div class="budget-slider-head">
+          <output class="budget-live" id="budget-live" for="budget-min-thumb budget-max-thumb" aria-live="polite"></output>
         </div>
+        <div class="rs" id="budget-rs" role="group" aria-labelledby="hint-budget">
+          <div class="rs-track" aria-hidden="true"></div>
+          <div class="rs-fill" id="budget-fill" aria-hidden="true"></div>
+          <div class="rs-thumb" id="budget-min-thumb" role="slider" tabindex="0" aria-label="Minimum budget" aria-describedby="hint-budget"></div>
+          <div class="rs-thumb" id="budget-max-thumb" role="slider" tabindex="0" aria-label="Maximum budget" aria-describedby="hint-budget"></div>
+        </div>
+        <div class="budget-ticks" id="budget-ticks" aria-hidden="true"></div>
+        <div class="budget-ends">
+          <span>Minimum<strong id="budget-min-label"></strong></span>
+          <span style="text-align:right">Maximum<strong id="budget-max-label"></strong></span>
+        </div>
+        <button type="button" class="budget-exact-toggle" id="budget-exact-toggle" aria-expanded="false" aria-controls="budget-exact">Type exact amounts</button>
+        <div class="budget-exact" id="budget-exact" hidden>
+          <div class="budget-selects">
+            <div>
+              <label class="field-label" for="budget-min-input">Minimum</label>
+              <input type="text" inputmode="numeric" id="budget-min-input" placeholder="e.g. 1,200,000" autocomplete="off" aria-describedby="err-budget">
+            </div>
+            <div>
+              <label class="field-label" for="budget-max-input">Maximum <span>(blank = $10M+)</span></label>
+              <input type="text" inputmode="numeric" id="budget-max-input" placeholder="e.g. 2,500,000" autocomplete="off" aria-describedby="err-budget">
+            </div>
+          </div>
+          <div class="budget-exact-note">You can type amounts like 1,200,000 or 1.2m. Leave the maximum blank for $10M+.</div>
+        </div>
+        <div class="err" id="err-budget" role="alert"></div>
       </div>
 
       <!-- THE BASICS -->
@@ -314,27 +468,27 @@ footer{padding:24px;border-top:1px solid var(--border);display:flex;align-items:
         <div class="q-hint">Set a minimum for each. We'll show you anything at or above.</div>
         <div class="counter-group">
           <div class="counter-item">
-            <div><div class="counter-name">Bedrooms</div><div class="counter-sub">Minimum</div></div>
-            <div class="counter-row">
-              <button class="counter-btn" onclick="dec('beds')">−</button>
-              <div class="counter-val" id="beds-val">Any</div>
-              <button class="counter-btn" onclick="inc('beds')">+</button>
+            <div><div class="counter-name" id="n-beds">Bedrooms</div><div class="counter-sub">Minimum</div></div>
+            <div class="counter-row" role="group" aria-labelledby="n-beds">
+              <button type="button" class="counter-btn" data-counter="beds" data-delta="-1" aria-label="Fewer bedrooms">−</button>
+              <div class="counter-val" id="beds-val" aria-live="polite">Any</div>
+              <button type="button" class="counter-btn" data-counter="beds" data-delta="1" aria-label="More bedrooms">+</button>
             </div>
           </div>
           <div class="counter-item">
-            <div><div class="counter-name">Bathrooms</div><div class="counter-sub">Minimum</div></div>
-            <div class="counter-row">
-              <button class="counter-btn" onclick="dec('baths')">−</button>
-              <div class="counter-val" id="baths-val">Any</div>
-              <button class="counter-btn" onclick="inc('baths')">+</button>
+            <div><div class="counter-name" id="n-baths">Bathrooms</div><div class="counter-sub">Minimum</div></div>
+            <div class="counter-row" role="group" aria-labelledby="n-baths">
+              <button type="button" class="counter-btn" data-counter="baths" data-delta="-1" aria-label="Fewer bathrooms">−</button>
+              <div class="counter-val" id="baths-val" aria-live="polite">Any</div>
+              <button type="button" class="counter-btn" data-counter="baths" data-delta="1" aria-label="More bathrooms">+</button>
             </div>
           </div>
           <div class="counter-item">
-            <div><div class="counter-name">Car spaces</div><div class="counter-sub">Minimum</div></div>
-            <div class="counter-row">
-              <button class="counter-btn" onclick="dec('cars')">−</button>
-              <div class="counter-val" id="cars-val">Any</div>
-              <button class="counter-btn" onclick="inc('cars')">+</button>
+            <div><div class="counter-name" id="n-cars">Car spaces</div><div class="counter-sub">Minimum</div></div>
+            <div class="counter-row" role="group" aria-labelledby="n-cars">
+              <button type="button" class="counter-btn" data-counter="cars" data-delta="-1" aria-label="Fewer car spaces">−</button>
+              <div class="counter-val" id="cars-val" aria-live="polite">Any</div>
+              <button type="button" class="counter-btn" data-counter="cars" data-delta="1" aria-label="More car spaces">+</button>
             </div>
           </div>
         </div>
@@ -342,131 +496,165 @@ footer{padding:24px;border-top:1px solid var(--border);display:flex;align-items:
 
       <!-- WISH LIST -->
       <div class="q-block">
-        <div class="q-label">Your wish list</div>
-        <div class="q-hint">Tap once for <span style="color:var(--blue);font-weight:600">nice to have</span>, twice for <span style="color:var(--black);font-weight:600">must have</span>. Tap again to clear.</div>
-        <div class="feat-legend">
+        <div class="q-label" id="lbl-wish">Your wish list</div>
+        <div class="q-hint">Tap once for <span style="color:#1d4ed8;font-weight:600">nice to have</span>, twice for <span style="color:var(--black);font-weight:600">must have</span>. Tap again to clear.</div>
+        <div class="feat-legend" aria-hidden="true">
           <div class="legend-item"><div class="legend-dot d"></div>Nice to have</div>
           <div class="legend-item"><div class="legend-dot m"></div>Must have</div>
         </div>
-        <div class="feat-grid" id="feat-grid"></div>
+        <div class="feat-grid" id="feat-grid" role="group" aria-labelledby="lbl-wish"></div>
       </div>
 
       <!-- CONDITION -->
       <div class="q-block">
-        <div class="q-label">Property condition</div>
-        <div class="q-hint">What are you open to? Pick one.</div>
-        <div class="condition-scale">
-          <div class="cond-chip" onclick="singleInParent(this)">
-            <div class="cond-icon">✨</div>
-            <div class="cond-label">Move in ready</div>
-          </div>
-          <div class="cond-chip" onclick="singleInParent(this)">
-            <div class="cond-icon">🖌️</div>
-            <div class="cond-label">Cosmetic work only</div>
-          </div>
-          <div class="cond-chip" onclick="singleInParent(this)">
-            <div class="cond-icon">🔨</div>
-            <div class="cond-label">Fixer upper</div>
-          </div>
-          <div class="cond-chip" onclick="singleInParent(this)">
-            <div class="cond-icon">🏗️</div>
-            <div class="cond-label">Knock down</div>
-          </div>
+        <div class="q-label" id="lbl-cond">Property condition</div>
+        <div class="q-hint">What are you open to? Choose all that apply.</div>
+        <div class="condition-scale" role="group" data-multi="1" aria-labelledby="lbl-cond" data-group="condition">
+          <button type="button" class="cond-chip" data-value="Move in ready" aria-pressed="false"><span class="cond-icon" aria-hidden="true">✨</span><span class="cond-label">Move in ready</span></button>
+          <button type="button" class="cond-chip" data-value="Cosmetic work only" aria-pressed="false"><span class="cond-icon" aria-hidden="true">🖌️</span><span class="cond-label">Cosmetic work only</span></button>
+          <button type="button" class="cond-chip" data-value="Fixer upper" aria-pressed="false"><span class="cond-icon" aria-hidden="true">🔨</span><span class="cond-label">Fixer upper</span></button>
+          <button type="button" class="cond-chip" data-value="Knock down" aria-pressed="false"><span class="cond-icon" aria-hidden="true">🏗️</span><span class="cond-label">Knock down</span></button>
         </div>
       </div>
 
       <!-- TIMELINE -->
       <div class="q-block">
-        <div class="q-label">How soon are you looking to buy?</div>
-        <div class="q-hint">This helps us prioritise your brief with agents.</div>
-        <div class="timeline-grid">
-          <div class="t-chip" onclick="singleInParent(this)">Ready now<small>Finance sorted</small></div>
-          <div class="t-chip" onclick="singleInParent(this)">1–3 months<small>Getting close</small></div>
-          <div class="t-chip" onclick="singleInParent(this)">3–6 months<small>Doing my research</small></div>
-          <div class="t-chip" onclick="singleInParent(this)">Just exploring<small>No rush</small></div>
+        <div class="q-label" id="lbl-time">How soon are you looking to buy?</div>
+        <div class="q-hint">This helps us prioritise your brief.</div>
+        <div class="timeline-grid" role="group" aria-labelledby="lbl-time" data-group="timeline">
+          <button type="button" class="t-chip" data-value="Ready now" aria-pressed="false">Ready now<small>Ready to make an offer</small></button>
+          <button type="button" class="t-chip" data-value="1–3 months" aria-pressed="false">1–3 months<small>Getting close</small></button>
+          <button type="button" class="t-chip" data-value="3–6 months" aria-pressed="false">3–6 months<small>Doing my research</small></button>
+          <button type="button" class="t-chip" data-value="Just exploring" aria-pressed="false">Just exploring<small>No rush</small></button>
+        </div>
+      </div>
+
+      <!-- FINANCE + SITUATION -->
+      <div class="q-block">
+        <div class="q-label">Your situation <span class="opt-tag">Optional, but it helps us prioritise</span></div>
+        <div class="sub-q">
+          <div class="field-label" id="lbl-fin">Where are you with finance?</div>
+          <div class="chip-grid" role="group" aria-labelledby="lbl-fin" data-group="finance_status">
+            <button type="button" class="chip" data-value="Pre-approved" aria-pressed="false">Pre-approved</button>
+            <button type="button" class="chip" data-value="Arranging finance" aria-pressed="false">Arranging finance</button>
+            <button type="button" class="chip" data-value="Cash buyer" aria-pressed="false">Cash buyer</button>
+            <button type="button" class="chip" data-value="Not yet" aria-pressed="false">Not yet</button>
+          </div>
+        </div>
+        <div class="sub-q">
+          <div class="field-label" id="lbl-buyer">Which best describes you?</div>
+          <div class="chip-grid" role="group" aria-labelledby="lbl-buyer" data-group="buyer_type">
+            <button type="button" class="chip" data-value="First home" aria-pressed="false">First home</button>
+            <button type="button" class="chip" data-value="Upgrading" aria-pressed="false">Upgrading</button>
+            <button type="button" class="chip" data-value="Downsizing" aria-pressed="false">Downsizing</button>
+            <button type="button" class="chip" data-value="Investor" aria-pressed="false">Investor</button>
+          </div>
+        </div>
+        <div class="sub-q">
+          <div class="field-label" id="lbl-sell">Do you have a property to sell?</div>
+          <div class="chip-grid" role="group" aria-labelledby="lbl-sell" data-group="has_property_to_sell">
+            <button type="button" class="chip" data-value="Yes" aria-pressed="false">Yes</button>
+            <button type="button" class="chip" data-value="No" aria-pressed="false">No</button>
+            <button type="button" class="chip" data-value="Already sold or under contract" aria-pressed="false">Already sold / under contract</button>
+          </div>
         </div>
       </div>
 
       <!-- FREE TEXT -->
       <div class="q-block">
-        <div class="q-label">Anything else? <span style="font-weight:400;color:var(--light)">Optional</span></div>
+        <label class="q-label" for="free-text" style="display:block">Anything else? <span class="opt-tag">Optional</span></label>
         <div class="q-hint">School catchment, street preference, anything specific that matters to you.</div>
-        <textarea id="free-text" style="width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:10px;font-size:15px;font-family:inherit;color:var(--black);background:var(--white);outline:none;resize:vertical;min-height:88px;line-height:1.6;transition:border-color .15s;-webkit-appearance:none" placeholder="e.g. Must be in a specific school catchment. Prefer a quiet street. Happy to wait for the right property…" onfocus="this.style.borderColor='#999'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        <textarea id="free-text" maxlength="2000" style="width:100%;padding:14px 16px;border:1.5px solid #c9c9c9;border-radius:10px;font-size:16px;font-family:inherit;color:var(--black);background:var(--white);outline:none;resize:vertical;min-height:88px;line-height:1.6;transition:border-color .15s;-webkit-appearance:none" placeholder="e.g. Must be in a specific school catchment. Prefer a quiet street. Happy to wait for the right property…" onfocus="this.style.borderColor='#999'" onblur="this.style.borderColor='#c9c9c9'"></textarea>
       </div>
 
       <!-- CONTACT -->
-      <div class="q-block">
+      <div class="q-block" id="blk-contact">
         <div class="q-label">How do we reach you?</div>
-        <div class="q-hint">Your contact details are kept private. Agents see your brief — not who you are.</div>
+        <div class="q-hint" id="hint-contact">Your contact details are kept private. Agents never see who you are. Add an email or a mobile, or both.</div>
         <div class="contact-fields">
           <div>
-            <label class="field-label" for="hb-name">Name</label>
-            <input type="text" id="hb-name" placeholder="Your name" autocomplete="name">
+            <label class="field-label" for="hb-name">Name <span class="req">*</span></label>
+            <input type="text" id="hb-name" placeholder="Your name" autocomplete="name" maxlength="120" required aria-describedby="err-name">
+            <div class="err" id="err-name" role="alert"></div>
           </div>
           <div>
-            <label class="field-label" for="hb-email">Email</label>
-            <input type="email" id="hb-email" placeholder="you@email.com" autocomplete="email">
+            <label class="field-label" for="hb-email">Email <span>(optional if you add a mobile)</span></label>
+            <input type="email" id="hb-email" placeholder="you@email.com" autocomplete="email" maxlength="254" aria-describedby="hint-contact err-contact err-email">
+            <div class="err" id="err-email" role="alert"></div>
           </div>
           <div>
-            <label class="field-label" for="hb-phone">Mobile <span>(optional)</span></label>
-            <input type="tel" id="hb-phone" placeholder="Your mobile number" autocomplete="tel">
+            <label class="field-label" for="hb-phone">Australian mobile <span>(optional if you add an email)</span></label>
+            <input type="tel" id="hb-phone" placeholder="04xx xxx xxx" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="hint-contact err-contact err-phone">
+            <div class="err" id="err-phone" role="alert"></div>
           </div>
+          <div class="err" id="err-contact" role="alert"></div>
         </div>
         <div style="margin-top:20px">
-          <div class="q-label" style="margin-bottom:4px">How would you like to hear from us?</div>
-          <div class="q-hint">Choose all that apply.</div>
-          <div class="chip-grid">
-            <div class="chip" onclick="this.classList.toggle('on')">Email</div>
-            <div class="chip" onclick="this.classList.toggle('on')">SMS</div>
-            <div class="chip" onclick="this.classList.toggle('on')">Phone call</div>
+          <div class="q-label" id="lbl-pref" style="margin-bottom:4px">How would you like to hear from us? <span class="req">*</span></div>
+          <div class="q-hint">Choose at least one.</div>
+          <div class="chip-grid" role="group" aria-labelledby="lbl-pref" data-group="contact_preferences" data-multi="1" id="pref-group">
+            <button type="button" class="chip" data-value="Email" aria-pressed="false">Email</button>
+            <button type="button" class="chip" data-value="SMS" aria-pressed="false">SMS</button>
+            <button type="button" class="chip" data-value="Phone call" aria-pressed="false">Phone call</button>
           </div>
+          <div class="err" id="err-pref" role="alert"></div>
         </div>
       </div>
 
       <!-- CONSENT + SUBMIT -->
       <div class="q-block">
-        <div class="consent-row" onclick="toggleConsent()">
-          <div class="consent-box" id="consent-box"></div>
-          <div class="consent-text">I'm happy to be contacted about matching properties. I understand my brief may be shared with relevant agents — without my personal contact details. I can update or remove my brief at any time.</div>
+        <div class="consents">
+          <div>
+            <div class="consent-item">
+              <input type="checkbox" id="c-contact" aria-describedby="err-consent" required>
+              <label for="c-contact"><strong>Required:</strong> I'm happy to be contacted about my brief and matching properties, using the methods I chose above. I can update or remove my brief at any time.</label>
+            </div>
+            <div class="err" id="err-consent" role="alert" style="margin-left:34px"></div>
+          </div>
+          <div class="consent-item">
+            <input type="checkbox" id="c-share">
+            <label for="c-share"><strong>Optional:</strong> You may share my brief with relevant local agents so they can tell me about homes that suit it. My name and contact details are never included.</label>
+          </div>
+          <div class="consent-item">
+            <input type="checkbox" id="c-marketing">
+            <label for="c-marketing"><strong>Optional:</strong> Send me occasional property news and updates. I can unsubscribe at any time.</label>
+          </div>
         </div>
-        <button class="submit-btn" onclick="submitForm()">Submit my brief →</button>
-        <p class="submit-note">Free for buyers · No obligation · No spam</p>
+        <p class="submit-note" style="text-align:left;margin-top:16px">We collect this information to match you with suitable properties. See our <a href="/privacy">Privacy Policy and collection notice</a>.</p>
+        <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" id="hb-website" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" class="submit-btn" id="submit-btn">Submit my brief →</button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        <p class="submit-note">Free for buyers · No obligation</p>
       </div>
 
     </div>
+    </form>
 
-    <div class="success-card" id="success-card">
-      <div class="success-icon">✓</div>
-      <h3>Brief submitted</h3>
-      <p>We're matching your brief now. Expect your first opportunities within 48 hours.</p>
-      <div class="success-tags">
-        <span class="success-tag">On market</span>
-        <span class="success-tag">Off market</span>
-        <span class="success-tag">Coming soon</span>
-        <span class="success-tag">Pre-list</span>
+    <div class="success-card" id="success-card" aria-live="polite">
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h3 id="success-title" tabindex="-1">Thanks, your brief is in</h3>
+      <div class="next">
+        <strong>What happens next</strong>
+        You'll hear from us within 1–2 business days, using the contact methods you chose.
       </div>
+      <dl class="summary" id="summary"></dl>
+      <p class="summary-note">To change or remove your brief at any time, just reply to any message from us.</p>
     </div>
   </div>
 </div>
+</main>
 
 <footer>
   <span class="logo">home<span>brief</span>.au</span>
-  <p style="font-size:13px;color:var(--light)">Residential property search · Free for buyers</p>
+  <p style="font-size:13px;color:var(--mid)">Buyer briefs for Sydney property · Free for buyers</p>
+  <p class="footer-operator" style="font-size:13px;color:var(--mid);width:100%;text-align:center;order:3">Homebrief.au is operated by Jones Residential Realty Pty Ltd</p>
   <div class="footer-links">
-    <a href="#">Privacy</a>
-    <a href="#">Terms</a>
+    <a href="/privacy">Privacy</a>
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script>
-// ── SUPABASE ─────────────────────────────────────────
-const SUPABASE_URL="https://hgqflxtdzamhedirkwqw.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_NXUxySFRZZGb8WtZkIbc7g_h7QFzB6J";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-
-// ── LOCATION ──────────────────────────────────────────
-const locationSet=new Set();
 const locationOptions=[
   'Lower North Shore',
   'Upper North Shore',
@@ -667,234 +855,729 @@ const locationOptions=[
   'Woolooware'
 ];
 
-const locInput=document.getElementById('loc-input');
-const locSuggestions=document.getElementById('loc-suggestions');
+// ── SUPABASE (publishable key is public by design; access is limited by row-level security) ──
+const SUPABASE_URL="https://hgqflxtdzamhedirkwqw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_NXUxySFRZZGb8WtZkIbc7g_h7QFzB6J";
+let supabaseClient=null;
+try{ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}); }catch(e){ console.error(e); }
 
-function syncLocations(){document.getElementById('hb-locations').value=JSON.stringify([...locationSet])}
+const $=(id)=>document.getElementById(id);
+const el=(tag,cls,text)=>{const n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n;};
 
-function normaliseLocation(val){
-  return (val||'').trim().replace(/\s+/g,' ');
+// ── LOCATION ──────────────────────────────────────────
+const PRESETS=['Lower North Shore','Inner West','Eastern Suburbs','Northern Beaches','North West','Hills District','Inner South','South West'];
+const locationSet=new Set();
+const MAX_LOCATIONS=60;
+const locInput=$('loc-input');
+const locSuggestions=$('loc-suggestions');
+const locAdded=$('loc-added');
+
+function normaliseLocation(val){ return (val||'').replace(/[<>]/g,'').trim().replace(/\s+/g,' ').slice(0,60); }
+
+function setPressed(node,on){ node.classList.toggle('on',on); node.setAttribute('aria-pressed',on?'true':'false'); }
+
+function syncPresetButtons(){
+  document.querySelectorAll('#loc-presets .chip').forEach(function(b){ setPressed(b,locationSet.has(b.dataset.value)); });
+}
+
+function renderLocationTags(){
+  locAdded.textContent='';
+  locationSet.forEach(function(val){
+    const tag=el('button','loc-tag');
+    tag.type='button';
+    tag.setAttribute('aria-label','Remove '+val);
+    tag.appendChild(document.createTextNode(val+' '));
+    tag.appendChild(el('span','x','×'));
+    tag.addEventListener('click',function(){ locationSet.delete(val); renderLocationTags(); syncPresetButtons(); });
+    locAdded.appendChild(tag);
+  });
+  syncPresetButtons();
+  syncRegionCounts();
 }
 
 function addLocationValue(raw){
   const val=normaliseLocation(raw);
-  if(!val||locationSet.has(val))return false;
+  if(!val||locationSet.has(val)||locationSet.size>=MAX_LOCATIONS) return false;
   locationSet.add(val);
-  const tag=document.createElement('div');
-  tag.className='loc-tag';
-  tag.innerHTML=val+' <span style="opacity:.55;font-size:15px">×</span>';
-  tag.onclick=()=>{locationSet.delete(val);tag.remove();syncLocations()};
-  document.getElementById('loc-added').appendChild(tag);
-  syncLocations();
+  expandRegionFor(val);
+  renderLocationTags();
+  $('err-locations').textContent='';
   return true;
 }
 
-function togglePreset(el,val){
-  if(el.classList.contains('on')){el.classList.remove('on');locationSet.delete(val)}
-  else{el.classList.add('on');addLocationValue(val)}
-  syncLocations();
+const REGION_GROUPS=[
+  {name:'Lower North Shore', suburbs:['Neutral Bay','Cremorne','Cremorne Point','Kirribilli','Milsons Point','Lavender Bay','McMahons Point','Waverton','Wollstonecraft','Crows Nest','North Sydney','Cammeray','Mosman','Northbridge','Willoughby','Naremburn','Artarmon','St Leonards','Lane Cove','Lane Cove North','Lane Cove West','Longueville','Northwood','Greenwich','Riverview','Castlecrag','Castle Cove','Middle Cove']},
+  {name:'Upper North Shore', suburbs:['Roseville','Lindfield','Killara','Gordon','Pymble','Turramurra','Wahroonga','St Ives','Warrawee','Chatswood']},
+  {name:'Northern Beaches', suburbs:['Manly','Balgowlah','Seaforth','Fairlight','Freshwater','Curl Curl','Dee Why','Collaroy','Narrabeen','Mona Vale','Newport','Avalon Beach']},
+  {name:'Eastern Suburbs', suburbs:['Paddington','Woollahra','Double Bay','Bellevue Hill','Rose Bay','Vaucluse','Bondi','Bronte','Randwick','Coogee']},
+  {name:'Inner West', suburbs:['Balmain','Rozelle','Annandale','Leichhardt','Glebe','Newtown','Drummoyne']},
+  {name:'Hunters Hill & Ryde', suburbs:['Hunters Hill','Gladesville','Putney','Ryde']}
+];
+const OTHER_REGIONS=['North West','Hills District','Inner South','South West'];
+const regionEls=[];
+
+function toggleLocation(name){
+  if(locationSet.has(name)) locationSet.delete(name); else addLocationValue(name);
+  renderLocationTags();
+}
+function makeChip(name){
+  const b=el('button','chip',name);
+  b.type='button'; b.dataset.value=name; b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',function(){ toggleLocation(name); });
+  return b;
+}
+function setRegionOpen(r,open){
+  r.head.setAttribute('aria-expanded',open?'true':'false');
+  r.body.hidden=!open;
+}
+function expandRegionFor(val){
+  regionEls.forEach(function(r){ if(r.group && (r.group.name===val || r.group.suburbs.indexOf(val)>=0)) setRegionOpen(r,true); });
+}
+
+const presetsBox=$('loc-presets');
+REGION_GROUPS.forEach(function(g,idx){
+  const wrap=el('div','region');
+  const head=el('button','region-head'); head.type='button';
+  const bodyId='region-body-'+idx;
+  head.setAttribute('aria-controls',bodyId);
+  head.appendChild(el('span','region-name',g.name));
+  const count=el('span','region-count','');
+  head.appendChild(count);
+  const caret=el('span','region-caret'); caret.setAttribute('aria-hidden','true'); head.appendChild(caret);
+  const body=el('div','region-body'); body.id=bodyId;
+  const actions=el('div','region-actions');
+  const all=el('button','region-all','Select all');
+  all.type='button'; all.setAttribute('aria-label','Select all suburbs in '+g.name);
+  all.addEventListener('click',function(){
+    const every=g.suburbs.every(function(x){return locationSet.has(x);});
+    if(every){ g.suburbs.forEach(function(x){ locationSet.delete(x); }); renderLocationTags(); }
+    else {
+      g.suburbs.forEach(function(x){ if(!locationSet.has(x) && locationSet.size<MAX_LOCATIONS) locationSet.add(x); });
+      renderLocationTags(); $('err-locations').textContent='';
+    }
+  });
+  actions.appendChild(all);
+  body.appendChild(actions);
+  const chips=el('div','chip-grid region-chips');
+  chips.appendChild(makeChip(g.name));   // whole-region option, e.g. "Lower North Shore"
+  chips.firstChild.textContent='All of '+g.name;
+  chips.firstChild.setAttribute('aria-label','All of '+g.name);
+  g.suburbs.forEach(function(x){ chips.appendChild(makeChip(x)); });
+  body.appendChild(chips);
+  const r={group:g,head:head,body:body,count:count,all:all};
+  head.addEventListener('click',function(){ setRegionOpen(r, body.hidden); });
+  setRegionOpen(r, idx===0);
+  wrap.appendChild(head); wrap.appendChild(body);
+  presetsBox.appendChild(wrap);
+  regionEls.push(r);
+});
+(function(){
+  const other=el('div','region-other');
+  other.appendChild(el('div','region-other-label','Other areas'));
+  const chips=el('div','chip-grid');
+  OTHER_REGIONS.forEach(function(x){ chips.appendChild(makeChip(x)); });
+  other.appendChild(chips);
+  presetsBox.appendChild(other);
+})();
+
+function syncRegionCounts(){
+  regionEls.forEach(function(r){
+    const g=r.group;
+    const n=g.suburbs.filter(function(x){return locationSet.has(x);}).length + (locationSet.has(g.name)?1:0);
+    r.count.textContent=n?String(n):'';
+    r.count.classList.toggle('has',n>0);
+    r.head.setAttribute('aria-label', g.name+(n?', '+n+' selected':''));
+    const every=g.suburbs.every(function(x){return locationSet.has(x);});
+    r.all.textContent=every?'Clear all':'Select all';
+    r.all.setAttribute('aria-label',(every?'Clear all suburbs in ':'Select all suburbs in ')+g.name);
+  });
 }
 
 function addLocation(){
-  if(addLocationValue(locInput.value)){
-    locInput.value='';
-    hideLocationSuggestions();
-  }
+  if(addLocationValue(locInput.value)){ locInput.value=''; hideLocationSuggestions(); }
   locInput.focus();
 }
-
-function hideLocationSuggestions(){
-  locSuggestions.classList.remove('show');
-  locSuggestions.innerHTML='';
-}
+function hideLocationSuggestions(){ locSuggestions.classList.remove('show'); locSuggestions.textContent=''; }
 
 function showLocationSuggestions(){
   const q=locInput.value.trim().toLowerCase();
-  if(q.length<2){hideLocationSuggestions();return}
-
-  const starts=locationOptions.filter(item=>item.toLowerCase().startsWith(q) && !locationSet.has(item));
-  const contains=locationOptions.filter(item=>!item.toLowerCase().startsWith(q) && item.toLowerCase().includes(q) && !locationSet.has(item));
-  const matches=[...starts,...contains].slice(0,10);
-
-  if(!matches.length){hideLocationSuggestions();return}
-
-  locSuggestions.innerHTML=matches.map(item=>`
-    <div class="location-suggestion" data-value="${item}">
-      ${item}<small>Click to add to your brief</small>
-    </div>
-  `).join('');
-
-  locSuggestions.querySelectorAll('.location-suggestion').forEach(el=>{
-    el.addEventListener('mousedown',e=>{
+  if(q.length<2){ hideLocationSuggestions(); return; }
+  const starts=locationOptions.filter(function(i){return i.toLowerCase().startsWith(q)&&!locationSet.has(i);});
+  const contains=locationOptions.filter(function(i){return !i.toLowerCase().startsWith(q)&&i.toLowerCase().includes(q)&&!locationSet.has(i);});
+  const matches=starts.concat(contains).slice(0,10);
+  if(!matches.length){ hideLocationSuggestions(); return; }
+  locSuggestions.textContent='';
+  matches.forEach(function(item){
+    const d=el('div','location-suggestion');
+    d.dataset.value=item;
+    d.appendChild(document.createTextNode(item));
+    d.appendChild(el('small',null,'Click to add to your brief'));
+    d.addEventListener('mousedown',function(e){
       e.preventDefault();
-      addLocationValue(el.dataset.value);
-      locInput.value='';
-      hideLocationSuggestions();
-      locInput.focus();
+      addLocationValue(item); locInput.value=''; hideLocationSuggestions(); locInput.focus();
     });
+    locSuggestions.appendChild(d);
   });
-
   locSuggestions.classList.add('show');
 }
-
 locInput.addEventListener('input',showLocationSuggestions);
 locInput.addEventListener('focus',showLocationSuggestions);
-locInput.addEventListener('blur',()=>setTimeout(hideLocationSuggestions,140));
-locInput.addEventListener('keydown',e=>{
-  const first=locSuggestions.querySelector('.location-suggestion');
+locInput.addEventListener('blur',function(){ setTimeout(hideLocationSuggestions,140); });
+locInput.addEventListener('keydown',function(e){
   if(e.key==='Enter'){
     e.preventDefault();
-    if(first){
-      addLocationValue(first.dataset.value);
-      locInput.value='';
-      hideLocationSuggestions();
-    } else {
-      addLocation();
-    }
+    const first=locSuggestions.querySelector('.location-suggestion');
+    if(first){ addLocationValue(first.dataset.value); locInput.value=''; hideLocationSuggestions(); }
+    else addLocation();
   }
+  if(e.key==='Escape') hideLocationSuggestions();
 });
+$('loc-add').addEventListener('click',addLocation);
 
-// ── SINGLE SELECT ─────────────────────────────────────
-function singleInParent(el){
-  const sel=el.classList.contains('on');
-  el.parentElement.querySelectorAll('.budget-chip,.t-chip,.cond-chip').forEach(c=>c.classList.remove('on'));
-  if(!sel)el.classList.add('on');
+// ── CHIP GROUPS (data-value, aria-pressed, keyboard-native buttons) ───────────
+(function buildPropertyTypes(){
+  const box=document.querySelector('[data-group="property_types"]');
+  ['House','Apartment','Townhouse','Semi-detached','Duplex','Villa','Land only','Open to anything'].forEach(function(t){
+    const b=el('button','chip',t); b.type='button'; b.dataset.value=t; b.setAttribute('aria-pressed','false'); box.appendChild(b);
+  });
+})();
+
+document.querySelectorAll('[data-group]').forEach(function(group){
+  const multi=group.dataset.multi==='1';
+  group.addEventListener('click',function(e){
+    const btn=e.target.closest('button[data-value]');
+    if(!btn||!group.contains(btn)) return;
+    const was=btn.getAttribute('aria-pressed')==='true';
+    if(!multi) group.querySelectorAll('button[data-value]').forEach(function(b){ setPressed(b,false); });
+    setPressed(btn,!was);
+    if(group.id==='pref-group'){ group.classList.remove('invalid-group'); $('err-pref').textContent=''; }
+  });
+});
+function groupValues(name){
+  const g=document.querySelector('[data-group="'+name+'"]');
+  return Array.prototype.map.call(g.querySelectorAll('button[aria-pressed="true"]'),function(b){return b.dataset.value;});
 }
+function groupValue(name){ const v=groupValues(name); return v.length?v[0]:null; }
+
+// ── BUDGET (dual-handle slider, numeric AUD) ───────────
+// Non-linear scale: $50k steps $300k–$1M, $100k steps $1M–$5M, $500k steps $5M–$10M,
+// then a final "$10M+" position (stored as budget_max = 10000000).
+const BUDGET_SCALE=(function(){
+  const a=[];
+  for(let v=300000; v<1000000; v+=50000) a.push(v);
+  for(let v=1000000; v<=5000000; v+=100000) a.push(v);
+  for(let v=5500000; v<=10000000; v+=500000) a.push(v);
+  return a;
+})();
+const BS_LAST=BUDGET_SCALE.length-1;          // index of $10M
+const BS_TOP=BUDGET_SCALE.length;             // index of the "$10M+" position
+const BUDGET_OPEN_MAX=10000000;               // stored budget_max when max handle is at "$10M+"
+const BUDGET_DEFAULT={min:1000000,max:2500000};
+function fmtMoney(n){
+  if(n>=1000000){ const m=n/1000000; return '$'+(Math.round(m*100)/100).toString().replace(/\.0+$/,'')+'m'; }
+  return '$'+Math.round(n/1000)+'k';
+}
+function fmtMoneyBig(n){ return fmtMoney(n).replace('m','M'); }
+function bsIndexOf(amount, roundUp){
+  // nearest scale index for an exact dollar amount
+  let best=0, bd=Infinity;
+  for(let i=0;i<=BS_LAST;i++){ const d=Math.abs(BUDGET_SCALE[i]-amount); if(d<bd){bd=d;best=i;} }
+  return best;
+}
+const budgetSlider=(function(){
+  const rs=$('budget-rs'), fill=$('budget-fill');
+  const tMin=$('budget-min-thumb'), tMax=$('budget-max-thumb');
+  let iMin=bsIndexOf(BUDGET_DEFAULT.min), iMax=bsIndexOf(BUDGET_DEFAULT.max);
+  let exactMin=null, exactMax=null;   // typed exact amounts (override the snapped step when set)
+  let active=tMax;
+
+  function minValue(){ return exactMin!=null?exactMin:BUDGET_SCALE[iMin]; }
+  function maxValue(){ return iMax===BS_TOP?BUDGET_OPEN_MAX:(exactMax!=null?exactMax:BUDGET_SCALE[iMax]); }
+  function isOpen(){ return iMax===BS_TOP; }
+  function minText(){ return fmtMoneyBig(minValue()); }
+  function maxText(){ return isOpen()?'$10M+':fmtMoneyBig(maxValue()); }
+  function pct(i){ return (i/BS_TOP)*100; }
+
+  function render(){
+    const a=pct(iMin), b=pct(iMax);
+    tMin.style.left=a+'%'; tMax.style.left=b+'%';
+    fill.style.left=a+'%'; fill.style.width=Math.max(0,b-a)+'%';
+    tMin.setAttribute('aria-valuemin','0'); tMin.setAttribute('aria-valuemax',String(BS_TOP));
+    tMin.setAttribute('aria-valuenow',String(iMin)); tMin.setAttribute('aria-valuetext',minText());
+    tMax.setAttribute('aria-valuemin','0'); tMax.setAttribute('aria-valuemax',String(BS_TOP));
+    tMax.setAttribute('aria-valuenow',String(iMax)); tMax.setAttribute('aria-valuetext',maxText());
+    $('budget-live').textContent=minText()+' – '+maxText();
+    $('budget-min-label').textContent=minText();
+    $('budget-max-label').textContent=maxText();
+    syncInputs();
+  }
+  function syncInputs(){
+    const a=$('budget-min-input'), b=$('budget-max-input');
+    if(document.activeElement!==a) a.value=minValue().toLocaleString('en-AU');
+    if(document.activeElement!==b) b.value=isOpen()?'':maxValue().toLocaleString('en-AU');
+  }
+  function clearErr(){ $('err-budget').textContent=''; $('budget-min-input').classList.remove('invalid'); $('budget-max-input').classList.remove('invalid'); }
+
+  // Move a handle to index i. Handles can't cross: they keep at least one step apart.
+  function setIndex(which,i,fromUser){
+    i=Math.max(0,Math.min(BS_TOP,Math.round(i)));
+    if(which==='min'){ exactMin=null; iMin=Math.min(i,iMax-1); }
+    else { exactMax=null; iMax=Math.max(i,iMin+1); }
+    if(fromUser) clearErr();
+    render();
+  }
+  function setRange(minAmount,maxAmount){
+    exactMin=null; exactMax=null;
+    iMin=bsIndexOf(minAmount);
+    iMax=(maxAmount==null||maxAmount>=BUDGET_OPEN_MAX&&maxAmount>BUDGET_SCALE[BS_LAST-1]+250000)?BS_TOP:bsIndexOf(maxAmount);
+    if(iMax<=iMin) iMax=Math.min(BS_TOP,iMin+1);
+    render();
+  }
+  function posToIndex(clientX){
+    const r=rs.getBoundingClientRect();
+    return ((clientX-r.left)/r.width)*BS_TOP;
+  }
+
+  function bindThumb(thumb,which){
+    thumb.addEventListener('pointerdown',function(e){
+      e.preventDefault();
+      active=thumb; tMin.classList.toggle('on-top',which==='min'); tMax.classList.toggle('on-top',which==='max');
+      try{ thumb.focus({preventScroll:true}); }catch(x){}
+      try{ thumb.setPointerCapture(e.pointerId); }catch(x){}
+      thumb.dataset.drag='1';
+    });
+    thumb.addEventListener('pointermove',function(e){
+      if(thumb.dataset.drag!=='1') return;
+      setIndex(which,posToIndex(e.clientX),true);
+    });
+    function endDrag(e){ thumb.dataset.drag=''; try{ thumb.releasePointerCapture(e.pointerId); }catch(x){} }
+    thumb.addEventListener('pointerup',endDrag);
+    thumb.addEventListener('pointercancel',endDrag);
+    thumb.addEventListener('focus',function(){ active=thumb; tMin.classList.toggle('on-top',which==='min'); tMax.classList.toggle('on-top',which==='max'); });
+    thumb.addEventListener('keydown',function(e){
+      const cur=which==='min'?iMin:iMax;
+      let next=null;
+      if(e.key==='ArrowRight'||e.key==='ArrowUp') next=cur+1;
+      else if(e.key==='ArrowLeft'||e.key==='ArrowDown') next=cur-1;
+      else if(e.key==='PageUp') next=cur+5;
+      else if(e.key==='PageDown') next=cur-5;
+      else if(e.key==='Home') next=0;
+      else if(e.key==='End') next=BS_TOP;
+      if(next==null) return;
+      e.preventDefault();
+      setIndex(which,next,true);
+    });
+  }
+  bindThumb(tMin,'min'); bindThumb(tMax,'max');
+
+  // Tap/click on the track moves the nearest handle there, then lets you keep dragging it.
+  rs.addEventListener('pointerdown',function(e){
+    if(e.target.classList.contains('rs-thumb')) return;
+    const i=Math.round(posToIndex(e.clientX));
+    const dMin=Math.abs(i-iMin), dMax=Math.abs(i-iMax);
+    let which;
+    if(dMin<dMax) which='min'; else if(dMax<dMin) which='max'; else which=(i<iMin)?'min':'max';
+    const thumb=which==='min'?tMin:tMax;
+    setIndex(which,i,true);
+    active=thumb;
+    try{ thumb.focus({preventScroll:true}); }catch(x){}
+    thumb.dataset.drag='1';
+    try{ thumb.setPointerCapture(e.pointerId); }catch(x){}
+    e.preventDefault();
+  });
+
+  // Ticks
+  (function(){
+    const box=$('budget-ticks');
+    [[300000,'$300k'],[1000000,'$1M'],[2500000,'$2.5M'],[5000000,'$5M'],[null,'$10M+']].forEach(function(t){
+      const i=t[0]==null?BS_TOP:BUDGET_SCALE.indexOf(t[0]);
+      const sp=document.createElement('span'); sp.textContent=t[1]; sp.style.left=pct(i)+'%'; box.appendChild(sp);
+    });
+  })();
+
+  // Exact amounts toggle
+  $('budget-exact-toggle').addEventListener('click',function(){
+    const box=$('budget-exact'), open=box.hidden;
+    box.hidden=!open;
+    this.setAttribute('aria-expanded',open?'true':'false');
+    this.textContent=open?'Hide exact amounts':'Type exact amounts';
+    syncInputs();
+    if(open) $('budget-min-input').focus();
+  });
+  function parseAmount(raw){
+    let t=(raw||'').toLowerCase().replace(/[$,\s]/g,'');
+    if(!t) return null;
+    let mult=1;
+    if(/m(illion)?$/.test(t)){ mult=1000000; t=t.replace(/m(illion)?$/,''); }
+    else if(/k$/.test(t)){ mult=1000; t=t.replace(/k$/,''); }
+    if(!/^\d*\.?\d+$/.test(t)) return NaN;
+    let n=parseFloat(t)*mult;
+    if(mult===1 && n<10000) n=n*1000000;   // "1.2" or "2" typed as millions
+    return Math.round(n);
+  }
+  function applyExact(which){
+    const inp=$(which==='min'?'budget-min-input':'budget-max-input');
+    const n=parseAmount(inp.value);
+    if(Number.isNaN(n)){ inp.classList.add('invalid'); $('err-budget').textContent='Please enter an amount like 1,200,000 or 1.2m.'; return; }
+    clearErr();
+    if(which==='min'){
+      if(n==null){ exactMin=null; render(); return; }
+      const v=Math.max(BUDGET_SCALE[0],n);
+      let i=bsIndexOf(v); if(i>=iMax) i=iMax-1;
+      iMin=i; exactMin=(v<maxValue() && i===bsIndexOf(v) && v<=BUDGET_SCALE[BS_LAST])?v:null;
+      if(exactMin!=null && exactMin<BUDGET_SCALE[0]) exactMin=null;
+    } else {
+      if(n==null || n>BUDGET_SCALE[BS_LAST]){ exactMax=null; iMax=BS_TOP; }
+      else {
+        let i=bsIndexOf(n); if(i<=iMin) i=Math.min(BS_TOP,iMin+1);
+        iMax=i; exactMax=(i<BS_TOP && n>minValue())?n:null;
+      }
+    }
+    render();
+    inp.value = which==='min'? minValue().toLocaleString('en-AU') : (isOpen()?'':maxValue().toLocaleString('en-AU'));
+  }
+  ['min','max'].forEach(function(w){
+    const inp=$(w==='min'?'budget-min-input':'budget-max-input');
+    inp.addEventListener('change',function(){ applyExact(w); });
+    inp.addEventListener('blur',function(){ if(inp.value.trim()!=='' || w==='max') applyExact(w); else syncInputs(); });
+    inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); applyExact(w); } });
+  });
+
+  render();
+  return {
+    minValue:minValue, maxValue:maxValue, isOpen:isOpen,
+    setRange:setRange,
+    label:function(){
+      const mn=minValue(), mx=maxValue();
+      if(isOpen()) return fmtMoney(mn)+' – $10m+';
+      return fmtMoney(mn)+' – '+fmtMoney(mx);
+    }
+  };
+})();
 
 // ── COUNTERS ──────────────────────────────────────────
 const counters={beds:0,baths:0,cars:0};
-function displayCounter(k){
-  document.getElementById(k+'-val').textContent=counters[k]===0?'Any':counters[k]+'+';
-}
-function inc(k){counters[k]=Math.min(counters[k]+1,10);displayCounter(k)}
-function dec(k){counters[k]=Math.max(counters[k]-1,0);displayCounter(k)}
+function displayCounter(k){ $(k+'-val').textContent=counters[k]===0?'Any':counters[k]+'+'; }
+document.querySelectorAll('[data-counter]').forEach(function(b){
+  b.addEventListener('click',function(){
+    const k=b.dataset.counter, d=parseInt(b.dataset.delta,10);
+    counters[k]=Math.max(0,Math.min(10,counters[k]+d)); displayCounter(k);
+  });
+});
 
-// ── FEATURE CARDS ─────────────────────────────────────
+// ── FEATURE CARDS (3-state: off / nice to have / must have) ─────────────
 const features=[
-  {icon:'🌊',label:'Views'},
-  {icon:'🏊',label:'Pool'},
-  {icon:'🌿',label:'Yard'},
-  {icon:'💼',label:'Home office'},
-  {icon:'⛵',label:'Boating facilities'},
-  {icon:'🏠',label:'Studio / self-contained'},
-  {icon:'☀️',label:'North-facing'},
-  {icon:'🚶',label:'Walk to shops'},
-  {icon:'🚆',label:'Close to transport'},
-  {icon:'🏫',label:'School catchment'},
-  {icon:'🔒',label:'Private & quiet'},
-  {icon:'🌴',label:'Large land'},
+  {icon:'🌊',label:'Views'},{icon:'🏊',label:'Pool'},{icon:'🌿',label:'Yard'},{icon:'💼',label:'Home office'},
+  {icon:'⛵',label:'Boating facilities'},{icon:'🏠',label:'Studio / self-contained'},{icon:'☀️',label:'North-facing'},
+  {icon:'🚶',label:'Walk to shops'},{icon:'🚆',label:'Close to transport'},{icon:'🏫',label:'School catchment'},
+  {icon:'🔒',label:'Private & quiet'},{icon:'🌴',label:'Large land'}
 ];
 const featState={};
-const grid=document.getElementById('feat-grid');
-features.forEach(f=>{
-  featState[f.label]=0; // 0=off, 1=desirable, 2=must
-  const card=document.createElement('div');
-  card.className='feat-card';
-  card.innerHTML=`
-    <div class="feat-badge" id="badge-${f.label.replace(/\W/g,'_')}">●</div>
-    <div class="feat-icon">${f.icon}</div>
-    <div class="feat-label">${f.label}</div>`;
-  card.addEventListener('click',()=>cycleFeat(card,f.label));
+const STATE_NAMES=['not selected','nice to have','must have'];
+const grid=$('feat-grid');
+features.forEach(function(f){
+  featState[f.label]=0;
+  const card=el('button','feat-card'); card.type='button';
+  const badge=el('div','feat-badge'); badge.setAttribute('aria-hidden','true'); badge.textContent='●';
+  const icon=el('div','feat-icon',f.icon); icon.setAttribute('aria-hidden','true');
+  const label=el('div','feat-label',f.label);
+  card.appendChild(badge); card.appendChild(icon); card.appendChild(label);
+  card.setAttribute('aria-pressed','false');
+  card.setAttribute('aria-label',f.label+': not selected');
+  card.addEventListener('click',function(){
+    featState[f.label]=(featState[f.label]+1)%3;
+    const s=featState[f.label];
+    card.classList.remove('desirable','must');
+    badge.textContent='';
+    if(s===1){ card.classList.add('desirable'); badge.textContent='Nice to have'; }
+    if(s===2){ card.classList.add('must'); badge.textContent='Must have'; }
+    card.setAttribute('aria-pressed',s>0?'true':'false');
+    card.setAttribute('aria-label',f.label+': '+STATE_NAMES[s]);
+  });
   grid.appendChild(card);
 });
 
-function cycleFeat(card,label){
-  const key=label.replace(/\W/g,'_');
-  const badge=document.getElementById('badge-'+key);
-  featState[label]=(featState[label]+1)%3;
-  card.classList.remove('desirable','must');
-  badge.textContent='';
-  if(featState[label]===1){
-    card.classList.add('desirable');
-    badge.textContent='Nice to have';
-  } else if(featState[label]===2){
-    card.classList.add('must');
-    badge.textContent='Must have';
-  }
+// ── VALIDATION ───────────────────────────────────────────
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Australian mobile: 04XX XXX XXX, +61 4XX XXX XXX, or 61 4XX XXX XXX
+function normaliseAuMobile(raw){
+  let s=(raw||'').replace(/[\s\-().]/g,'');
+  if(s.indexOf('+61')===0) s='0'+s.slice(3);
+  else if(s.indexOf('0061')===0) s='0'+s.slice(4);
+  else if(s.indexOf('61')===0 && s.length===11) s='0'+s.slice(2);
+  return /^04\d{8}$/.test(s)?s:null;
 }
-
-// ── CONSENT ───────────────────────────────────────────
-let consented=false;
-function toggleConsent(){
-  consented=!consented;
-  document.getElementById('consent-box').classList.toggle('on',consented);
+function setErr(inputEl,errId,msg){
+  const e=$(errId); e.textContent=msg||'';
+  if(inputEl){ inputEl.classList.toggle('invalid',!!msg); if(msg) inputEl.setAttribute('aria-invalid','true'); else inputEl.removeAttribute('aria-invalid'); }
+  return !msg;
 }
-
-// ── SUBMIT ────────────────────────────────────────────
-function cleanText(text){
-  return (text||'').replace(/\s+/g,' ').trim();
+function vName(){ const v=$('hb-name').value.trim(); return setErr($('hb-name'),'err-name', v.length<2?'Please enter your name.':''); }
+// Email and mobile are each optional, but at least one is required.
+function vEmail(){ const v=$('hb-email').value.trim(); return setErr($('hb-email'),'err-email', (v && !EMAIL_RE.test(v))?'That email doesn’t look right. Check for typos.':''); }
+function vPhone(){ const v=$('hb-phone').value.trim(); return setErr($('hb-phone'),'err-phone', (v && !normaliseAuMobile(v))?'Enter an Australian mobile, e.g. 0412 345 678 or +61 412 345 678.':''); }
+function vContact(){
+  const hasE=$('hb-email').value.trim()!=='', hasP=$('hb-phone').value.trim()!=='';
+  const ok=hasE||hasP;
+  $('err-contact').textContent=ok?'':'Add an email or mobile so we can reach you.';
+  ['hb-email','hb-phone'].forEach(function(id){ const n=$(id); if(!ok){ n.classList.add('invalid'); n.setAttribute('aria-invalid','true'); } });
+  return ok;
 }
-
-function selectedTextsWithin(blockIndex, selector){
-  const block=document.querySelectorAll('.q-block')[blockIndex];
-  if(!block)return [];
-  return [...block.querySelectorAll(selector+'.on')].map(el=>cleanText(el.innerText));
+function vContactAll(){
+  $('err-contact').textContent='';
+  ['hb-email','hb-phone'].forEach(function(id){ const n=$(id); n.classList.remove('invalid'); n.removeAttribute('aria-invalid'); });
+  const a=vContact(), b=vEmail(), c=vPhone();
+  return a&&b&&c;
 }
-
-function selectedSingleWithin(blockIndex, selector){
-  const block=document.querySelectorAll('.q-block')[blockIndex];
-  if(!block)return null;
-  const el=block.querySelector(selector+'.on');
-  return el ? cleanText(el.innerText) : null;
+function vBudget(){
+  const a=$('budget-min-input'), b=$('budget-max-input');
+  const msg=budgetSlider.minValue()>=budgetSlider.maxValue()?'Your minimum needs to be lower than your maximum.':'';
+  a.classList.toggle('invalid',!!msg); b.classList.toggle('invalid',!!msg);
+  $('err-budget').textContent=msg; return !msg;
 }
+function vLoc(){ const ok=locationSet.size>0; $('err-locations').textContent=ok?'':'Please choose or add at least one area.'; return ok; }
+function vPref(){ const ok=groupValues('contact_preferences').length>0; $('err-pref').textContent=ok?'':'Please choose at least one way to hear from us.'; $('pref-group').classList.toggle('invalid-group',!ok); return ok; }
+function vConsent(){ const ok=$('c-contact').checked; $('err-consent').textContent=ok?'':'We need your OK to contact you about your brief.'; return ok; }
+$('hb-name').addEventListener('blur',vName);
+$('hb-email').addEventListener('blur',function(){ vContactAll(); });
+$('hb-phone').addEventListener('blur',function(){ vContactAll(); });
+['hb-email','hb-phone'].forEach(function(id){ $(id).addEventListener('input',function(){ if($('err-contact').textContent && ($(id).value.trim()!=='')) vContactAll(); }); });
+$('c-contact').addEventListener('change',vConsent);
 
-async function submitForm(){
-  const name=document.getElementById('hb-name').value.trim();
-  const email=document.getElementById('hb-email').value.trim();
-  const phone=document.getElementById('hb-phone').value.trim();
-  const submitBtn=document.querySelector('.submit-btn');
-
-  if(!name||!email){alert('Please enter your name and email so we can reach you.');return}
-  if(!consented){alert('Please tick the box to confirm you\'re happy to be contacted.');return}
-
-  const niceToHave=[];
-  const mustHave=[];
-  Object.entries(featState).forEach(([label,state])=>{
-    if(state===1)niceToHave.push(label);
-    if(state===2)mustHave.push(label);
+// ── PAYLOAD ───────────────────────────────────────────
+function newId(){
+  if(window.crypto&&crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){const r=Math.random()*16|0; return (c==='x'?r:(r&3|8)).toString(16);});
+}
+function buildPayload(){
+  const niceToHave=[], mustHave=[];
+  Object.keys(featState).forEach(function(label){
+    if(featState[label]===1) niceToHave.push(label);
+    if(featState[label]===2) mustHave.push(label);
   });
-
-  const payload={
-    locations:[...locationSet],
-    property_types:selectedTextsWithin(1,'.chip'),
-    budget:selectedSingleWithin(2,'.budget-chip'),
-    bedrooms:counters.beds || null,
-    bathrooms:counters.baths || null,
-    car_spaces:counters.cars || null,
+  const mn=budgetSlider.minValue();
+  const mx=budgetSlider.maxValue();
+  return {
+    id:newId(),   // client-generated so a retry can never create a duplicate row
+    locations:Array.from(locationSet),
+    property_types:groupValues('property_types'),
+    budget:budgetSlider.label(),   // legacy text field, same "$1.2m – $2.5m" style
+    budget_min:mn,
+    budget_max:mx,
+    bedrooms:counters.beds||null,
+    bathrooms:counters.baths||null,
+    car_spaces:counters.cars||null,
     nice_to_have:niceToHave,
     must_have:mustHave,
-    condition:selectedSingleWithin(5,'.cond-chip'),
-    timeline:selectedSingleWithin(6,'.t-chip'),
-    notes:document.getElementById('free-text').value.trim(),
-    name,
-    email,
-    phone:phone || null,
-    contact_preferences:selectedTextsWithin(8,'.chip'),
-    consent_contact:consented,
+    condition:groupValues('condition').join(', ')||null,   // multi-select, comma-separated in the existing text column
+    timeline:groupValue('timeline'),
+    finance_status:groupValue('finance_status'),
+    buyer_type:groupValue('buyer_type'),
+    has_property_to_sell:groupValue('has_property_to_sell'),
+    notes:$('free-text').value.trim().slice(0,2000),
+    name:$('hb-name').value.trim(),
+    email:$('hb-email').value.trim().toLowerCase()||null,
+    phone:normaliseAuMobile($('hb-phone').value),
+    contact_preferences:groupValues('contact_preferences'),
+    consent_contact:$('c-contact').checked,
+    consent_share_agents:$('c-share').checked,
+    consent_marketing:$('c-marketing').checked,
     source_url:window.location.href,
-    user_agent:navigator.userAgent
+    source:SUBMISSION_SOURCE,
+    user_agent:navigator.userAgent.slice(0,500)
   };
+}
 
-  submitBtn.disabled=true;
-  submitBtn.textContent='Submitting…';
+// ── SUBMIT with retry (network errors / 5xx): 2s then 4s backoff ──────────
+const sleep=function(ms){return new Promise(function(r){setTimeout(r,ms);});};
+function isRetryable(res){
+  if(!res) return true;
+  const err=res.error; if(!err) return false;
+  if(res.status===0||res.status>=500) return true;
+  return /fetch|network|timeout|load failed/i.test(String(err.message||''));
+}
+async function insertWithRetry(payload,onRetry){
+  const delays=[2000,4000];
+  let last=null;
+  for(let attempt=0;attempt<=delays.length;attempt++){
+    try{
+      last=await supabaseClient.from('briefs').insert(payload);
+    }catch(e){
+      last={error:{message:String(e&&e.message||e)},status:0};
+    }
+    // A duplicate-key error on a retry means an earlier attempt actually saved: treat as success.
+    if(!last.error||(attempt>0&&last.error.code==='23505')) return {ok:true};
+    if(!isRetryable(last)||attempt===delays.length) break;
+    onRetry(attempt+1,delays[attempt]);
+    await sleep(delays[attempt]);
+  }
+  return {ok:false,error:last&&last.error,status:last&&last.status};
+}
 
-  const {error}=await supabaseClient
-    .from('briefs')
-    .insert(payload);
+const form=$('brief-form');
+const submitBtn=$('submit-btn');
+const statusEl=$('form-status');
+function setStatus(msg,isErr){ statusEl.textContent=msg||''; statusEl.classList.toggle('error',!!isErr); }
 
-  submitBtn.disabled=false;
-  submitBtn.textContent='Submit my brief →';
-
-  if(error){
-    console.error(error);
-    alert('Something went wrong saving your brief. Please try again.');
+form.addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  if($('hb-website').value){ showSuccess(null); return; }   // honeypot: bots only
+  const checks=[
+    [vLoc,$('loc-input')],[vBudget,$('budget-min-thumb')],[vName,$('hb-name')],[vContactAll,$('hb-email')],[vPref,document.querySelector('#pref-group button')],[vConsent,$('c-contact')]
+  ];
+  let firstBad=null;
+  checks.forEach(function(c){ if(!c[0]() && !firstBad) firstBad=c[1]; });
+  if(firstBad){
+    setStatus('Please fix the highlighted fields above.',true);
+    firstBad.scrollIntoView({behavior:'smooth',block:'center'});
+    try{ firstBad.focus({preventScroll:true}); }catch(e){}
     return;
   }
+  if(!supabaseClient){ setStatus('We couldn’t load part of this page. Please refresh and try again.',true); return; }
+  setStatus('');
+  const payload=buildPayload();
+  submitBtn.disabled=true; submitBtn.textContent='Saving…';
+  setStatus('Saving your brief…',false);
+  const result=await insertWithRetry(payload,function(n){ setStatus('Still saving… trying again (attempt '+(n+1)+' of 3).',false); });
+  submitBtn.disabled=false; submitBtn.textContent='Submit my brief →';
+  if(!result.ok){
+    console.error(result.error);
+    setStatus('Sorry, we couldn’t save your brief just now. Nothing was lost on your side: please check your connection and press Submit again in a moment.',true);
+    return;
+  }
+  setStatus('');
+  showSuccess(payload);
+});
 
-  document.getElementById('form-body').style.display='none';
-  document.getElementById('success-card').style.display='block';
-  document.getElementById('form-card').scrollIntoView({behavior:'smooth',block:'start'});
+// ── SUCCESS ───────────────────────────────────────────
+function addRow(dl,k,v){
+  if(v==null||(Array.isArray(v)&&!v.length)||v==='') return;
+  const row=el('div','summary-row');
+  row.appendChild(el('dt',null,k));
+  row.appendChild(el('dd',null,Array.isArray(v)?v.join(', '):String(v)));
+  dl.appendChild(row);
 }
+function showSuccess(p){
+  const dl=$('summary'); dl.textContent='';
+  if(p){
+    addRow(dl,'Areas',p.locations);
+    addRow(dl,'Home type',p.property_types);
+    addRow(dl,'Budget',p.budget);
+    const basics=[p.bedrooms?p.bedrooms+'+ bed':null,p.bathrooms?p.bathrooms+'+ bath':null,p.car_spaces?p.car_spaces+'+ car':null].filter(Boolean);
+    addRow(dl,'Size',basics);
+    addRow(dl,'Must have',p.must_have);
+    addRow(dl,'Nice to have',p.nice_to_have);
+    addRow(dl,'Condition',p.condition);
+    addRow(dl,'Timeline',p.timeline);
+    addRow(dl,'Finance',p.finance_status);
+    addRow(dl,'You are',p.buyer_type);
+    addRow(dl,'Property to sell',p.has_property_to_sell);
+    addRow(dl,'Contact',[p.name,p.email,p.phone].filter(Boolean).join(' · '));
+    addRow(dl,'Reach you by',p.contact_preferences);
+    addRow(dl,'Shared with agents',p.consent_share_agents?'Yes, without your contact details':'No');
+  }
+  $('form-body').parentElement.style.display='none';
+  $('success-card').style.display='block';
+  $('form-card').scrollIntoView({behavior:'smooth',block:'start'});
+  $('success-title').focus({preventScroll:true});
+}
+
+// ── SOLD-SIGN LANDING PAGES ─────────────────────────────────────────
+// One form codebase. A sign page is the same index.html, chosen by URL:
+//   /60abingdon            short QR URL (vercel.json rewrite -> /index.html)
+//   /s/<slug>              generic URL for any future sign (rewrite -> /index.html)
+//   /?src=<slug>           query-string alternative
+// Submissions are tagged source = 'sign:<slug>'. The home page sends source = 'website'.
+// To add a sign: add an entry below keyed by slug (+ optional /<slug> rewrite for a short URL).
+const SIGNS={
+  '60abingdon':{
+    address:'60 Abingdon Road',
+    suburb:'Roseville',
+    soldDate:'21 November 2026',
+    price:'Price withheld',          // publicly listed as "Price withheld" (allhomes); null to omit
+    type:'House',
+    beds:5, baths:2, cars:2,
+    land:'839 m²',
+    image:'/signs/60abingdon.jpg',
+    imageWebp:'/signs/60abingdon.webp',
+    imageAlt:'Front of 60 Abingdon Road, Roseville',
+    budgetMin:2500000, budgetMax:4000000   // editable slider defaults for this sign
+  }
+};
+function detectSign(){
+  const path=location.pathname.replace(/\/+$/,'').toLowerCase();
+  let slug=null, isSignUrl=false;
+  let m=path.match(/^\/s\/([a-z0-9-]+)$/);
+  if(m){ slug=m[1]; isSignUrl=true; }
+  else if(path && path!=='' && path!=='/index.html'){
+    const p=path.slice(1);
+    if(SIGNS[p]){ slug=p; isSignUrl=true; }
+  }
+  const q=new URLSearchParams(location.search).get('src');
+  if(!slug && q){ slug=q.toLowerCase().replace(/^sign:/,'').replace(/[^a-z0-9-]/g,'').slice(0,60)||null; isSignUrl=!!slug; }
+  return {slug:slug, config:slug?SIGNS[slug]||null:null, isSignUrl:isSignUrl};
+}
+const SIGN=detectSign();
+const SUBMISSION_SOURCE=SIGN.slug?('sign:'+SIGN.slug):'website';
+
+function setCounter(k,n){ counters[k]=Math.max(0,Math.min(10,n||0)); displayCounter(k); }
+
+function applySign(){
+  if(!SIGN.isSignUrl) return;
+  const c=SIGN.config;
+  document.querySelector('.hero').hidden=true;
+  document.querySelector('.how').hidden=true;
+  const soldTop=$('sold-top'); soldTop.hidden=false;
+  const fullAddr=c?(c.address+', '+c.suburb):null;
+
+  if(c){
+    document.title='Still looking? '+fullAddr+' has sold — Homebrief.au';
+    const ogt=document.querySelector('meta[property="og:title"]'); if(ogt) ogt.setAttribute('content',document.title);
+    const twt=document.querySelector('meta[name="twitter:title"]'); if(twt) twt.setAttribute('content',document.title);
+    if(c.image){
+      $('sold-img').src=c.image; $('sold-img').alt=c.imageAlt||('Front of '+fullAddr);
+      if(c.imageWebp) $('sold-img-webp').srcset=c.imageWebp;
+      $('sold-photo').hidden=false;
+    }
+    $('sold-addr').textContent=fullAddr;
+    $('sold-meta').textContent=[c.type, c.soldDate?('Sold '+c.soldDate):null].filter(Boolean).join(' · ');
+    if(c.price){ $('sold-price').textContent=c.price; $('sold-price').hidden=false; }
+    const specs=$('sold-specs'); specs.textContent='';
+    [['beds','Bedrooms'],['baths','Bathrooms'],['cars','Car spaces']].forEach(function(s){
+      if(c[s[0]]){ const li=el('li'); li.appendChild(el('strong',null,String(c[s[0]]))); li.appendChild(document.createTextNode(' '+s[1].toLowerCase())); specs.appendChild(li); }
+    });
+    if(c.land){ const li=el('li'); li.appendChild(el('strong',null,c.land)); li.appendChild(document.createTextNode(' land')); specs.appendChild(li); }
+    if(c.type){ specs.appendChild(el('li',null,c.type)); }
+  } else {
+    document.title='Still looking? This home has sold — Homebrief.au';
+    // Unknown slug: generic sold-sign message, no property details.
+    $('sold-info').querySelector('.sold-badge').hidden=false;
+    $('sold-addr').textContent='This home has sold';
+    $('sold-meta').textContent='';
+  }
+
+  // Header between sale details and the form
+  const fh=document.querySelector('.form-header');
+  fh.textContent='';
+  const h1=el('h1',null,'Still looking?'); h1.style.cssText='font-size:clamp(24px,5.5vw,34px);font-weight:700;letter-spacing:-0.035em;line-height:1.12;margin-bottom:8px';
+  fh.appendChild(h1);
+  const p=el('p',null,(c?fullAddr+' has sold. ':'')+"Tell us what you're looking for and we'll let you know about similar homes, including ones that never hit the portals.");
+  fh.appendChild(p);
+  const req=el('p',null,'Fields marked * are required.'); req.style.cssText='font-size:13px;margin-top:6px';
+  fh.appendChild(req);
+
+  // Editable defaults from the sold property
+  if(c){
+    if(c.suburb) addLocationValue(c.suburb);
+    if(c.type){ const b=document.querySelector('[data-group="property_types"] button[data-value="'+c.type+'"]'); if(b) setPressed(b,true); }
+    if(c.beds) setCounter('beds',c.beds);
+    if(c.budgetMin||c.budgetMax) budgetSlider.setRange(c.budgetMin||BUDGET_SCALE[0], c.budgetMax==null?null:c.budgetMax);
+    const note=el('div','prefill-note',"We've pre-filled a few details from "+c.address+". Change anything that doesn't suit you.");
+    $('blk-location').appendChild(note);
+  }
+}
+
+applySign();
 </script>
 </body>
 </html>

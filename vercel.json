@@ -1,9 +1,7 @@
 {
-  "redirects": [
-    {
-      "source": "/60abingdon",
-      "destination": "https://sydneysothebysrealty.com/16955/60-abingdon-road-roseville",
-      "permanent": false
-    }
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/60abingdon", "destination": "/index.html" },
+    { "source": "/s/:slug", "destination": "/index.html" }
   ]
 }

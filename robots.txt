@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /91-grasmere
+
+Sitemap: https://homebrief.au/sitemap.xml
