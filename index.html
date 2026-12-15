@@ -348,6 +348,7 @@ select,#free-text{border-color:#c9c9c9}
 .sold-hero p{font-size:16px;color:var(--mid);line-height:1.6;max-width:540px;margin:0 auto}
 .prefill-note{font-size:12px;color:var(--mid);margin-top:8px}
 </style>
+<link rel="stylesheet" href="/quiz-voice.css">
 </head>
 <body>
 
@@ -401,6 +402,62 @@ select,#free-text{border-color:#c9c9c9}
   </div>
 
   <div class="form-card" id="form-card">
+    <div id="mode-pick" class="mode-pick">
+      <p class="mode-lead">How would you like to tell us?</p>
+      <button type="button" class="mode-card primary" id="pick-voice">
+        <span class="mode-icon" aria-hidden="true">🎙️</span>
+        <span class="mode-text"><strong>Say your brief</strong><small>Talk for a minute. We'll fill in the form for you to check.</small></span>
+        <span class="mode-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="mode-card" id="pick-quiz">
+        <span class="mode-icon" aria-hidden="true">👆</span>
+        <span class="mode-text"><strong>Answer a few questions</strong><small>Tap through quick screens. About two minutes.</small></span>
+        <span class="mode-go" aria-hidden="true">→</span>
+      </button>
+      <p class="mode-foot">Free for buyers · No obligation · Your contact details stay private</p>
+    </div>
+
+    <div id="voice-panel" class="voice-panel" hidden>
+      <div class="vp-top"><button type="button" class="qz-back" id="vp-back">← Back</button></div>
+      <section class="vp-step" id="vp-intro" aria-labelledby="vp-intro-title">
+        <h3 class="vp-title" id="vp-intro-title" tabindex="-1">Say your brief</h3>
+        <p class="vp-sub">In your own words, tell us what you're after. Cover as much of this as you like:</p>
+        <ul class="vp-prompts"><li>📍 Suburbs or areas</li><li>🏠 Type of home</li><li>🛏️ Bedrooms and parking</li><li>💰 Your budget</li><li>⭐ Must-haves</li><li>⏱️ When you'd buy</li></ul>
+        <p class="vp-example">For example: "A three-bedroom house in Cremorne or Neutral Bay, up to three million. It needs a garden and parking. We're pre-approved and ready now."</p>
+        <div class="vp-notice" role="note"><strong>🔴 Your voice will be recorded</strong>Homebrief.au keeps the audio privately, only to check that the transcript of your brief is right. It's never shared with agents or anyone else. <a href="/privacy#voice">Privacy Policy</a></div>
+        <div class="consent-item vp-consent"><input type="checkbox" id="v-consent" aria-describedby="err-vconsent"><label for="v-consent"><strong>Required:</strong> I understand my voice will be recorded and kept privately by Homebrief.au to check my brief.</label></div>
+        <div class="err" id="err-vconsent" role="alert"></div>
+        <button type="button" class="submit-btn vp-start" id="v-start"><span class="mic-dot" aria-hidden="true"></span>Start recording</button>
+        <button type="button" class="link-btn" id="v-type">Prefer to type it instead?</button>
+        <p class="vp-support" id="v-support"></p>
+      </section>
+      <section class="vp-step" id="vp-rec" hidden aria-label="Recording">
+        <div class="rec-orb" aria-hidden="true"><span>🎙️</span></div>
+        <div class="rec-time"><span id="v-timer">0:00</span> <small>/ 3:00</small></div>
+        <p class="rec-status" id="v-status" role="status">Listening…</p>
+        <div class="rec-live" id="v-live" aria-live="polite"></div>
+        <textarea id="v-typed" class="vp-text" hidden maxlength="5000" aria-label="Type the main points of your brief" placeholder="Type the main points here, e.g. 3-bed house, Cremorne, up to $3m, needs a garden"></textarea>
+        <button type="button" class="submit-btn" id="v-stop">I'm done ✓</button>
+        <button type="button" class="link-btn" id="v-cancel">Cancel and delete this recording</button>
+      </section>
+      <section class="vp-step" id="vp-check" hidden aria-labelledby="vp-check-title">
+        <h3 class="vp-title" id="vp-check-title" tabindex="-1">Here's what we heard</h3>
+        <p class="vp-sub">Fix any words we got wrong, then we'll fill in your brief for you.</p>
+        <textarea id="v-text" class="vp-text" maxlength="5000" aria-label="Your brief in your own words" aria-describedby="err-vtext" placeholder="e.g. A three-bedroom house in Cremorne or Neutral Bay, up to $3 million. Needs a garden and parking."></textarea>
+        <div class="err" id="err-vtext" role="alert"></div>
+        <div class="vp-audio" id="v-audio-wrap" hidden><span>Your recording (kept privately)</span><audio id="v-audio" controls preload="metadata"></audio></div>
+        <button type="button" class="submit-btn" id="v-fill">Fill in my brief →</button>
+        <button type="button" class="link-btn" id="v-again">Record again</button>
+      </section>
+      <section class="vp-step" id="vp-done" hidden aria-labelledby="vp-done-title">
+        <h3 class="vp-title" id="vp-done-title" tabindex="-1">Nice! We've filled in your brief</h3>
+        <ul class="heard-list" id="v-heard"></ul>
+        <p class="vp-sub" id="v-missing"></p>
+        <button type="button" class="submit-btn" id="v-review">Check my answers →</button>
+        <button type="button" class="link-btn" id="v-skip">Looks right, skip to my details</button>
+      </section>
+    </div>
+
     <form id="brief-form" novalidate autocomplete="on">
     <div id="form-body">
 
@@ -1421,6 +1478,7 @@ function setStatus(msg,isErr){ statusEl.textContent=msg||''; statusEl.classList.
 
 form.addEventListener('submit',async function(ev){
   ev.preventDefault();
+  if(window.HBQuiz && HBQuiz.interceptSubmit()) return;
   if($('hb-website').value){ showSuccess(null); return; }   // honeypot: bots only
   const checks=[
     [vLoc,$('loc-input')],[vBudget,$('budget-min-thumb')],[vName,$('hb-name')],[vContactAll,$('hb-email')],[vPref,document.querySelector('#pref-group button')],[vConsent,$('c-contact')]
@@ -1429,6 +1487,7 @@ form.addEventListener('submit',async function(ev){
   checks.forEach(function(c){ if(!c[0]() && !firstBad) firstBad=c[1]; });
   if(firstBad){
     setStatus('Please fix the highlighted fields above.',true);
+    if(window.HBQuiz) HBQuiz.showFor(firstBad);
     firstBad.scrollIntoView({behavior:'smooth',block:'center'});
     try{ firstBad.focus({preventScroll:true}); }catch(e){}
     return;
@@ -1438,6 +1497,11 @@ form.addEventListener('submit',async function(ev){
   const payload=buildPayload();
   submitBtn.disabled=true; submitBtn.textContent='Saving…';
   setStatus('Saving your brief…',false);
+  if(window.HBQuiz){
+    Object.assign(payload, HBQuiz.voiceFields());
+    const recPath=await HBQuiz.uploadRecording(payload.id);
+    if(recPath) payload.voice_recording_path=recPath;
+  }
   const result=await insertWithRetry(payload,function(n){ setStatus('Still saving… trying again (attempt '+(n+1)+' of 3).',false); });
   submitBtn.disabled=false; submitBtn.textContent='Submit my brief →';
   if(!result.ok){
@@ -1446,6 +1510,7 @@ form.addEventListener('submit',async function(ev){
     return;
   }
   setStatus('');
+  if(window.HBQuiz) HBQuiz.done();
   showSuccess(payload);
 });
 
@@ -1579,5 +1644,7 @@ function applySign(){
 
 applySign();
 </script>
+<script src="/parse-brief.js"></script>
+<script src="/quiz-voice.js"></script>
 </body>
 </html>
