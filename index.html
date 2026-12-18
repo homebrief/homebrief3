@@ -371,8 +371,8 @@ select,#free-text{border-color:#c9c9c9}
   </section>
 </div>
 <div class="hero">
-  <h1>One brief,<br>every opportunity.</h1>
-  <p class="hero-sub">Tell us what you're looking for once. We'll let you know when something suitable comes up, on market or off.</p>
+  <h1>Let's capture<br>your buyer brief.</h1>
+  <p class="hero-sub">Tell us what you're looking for. Your brief comes straight to Homebrief.au, and we'll keep an eye out for matching homes, including off-market opportunities.</p>
 </div>
 
 <div class="how">
@@ -385,7 +385,7 @@ select,#free-text{border-color:#c9c9c9}
     <div class="how-item">
       <div class="how-num">02</div>
       <h2 class="how-title">Choose how we reach you</h2>
-      <p class="how-desc">Pick email, SMS or a call, and who may see your brief.</p>
+      <p class="how-desc">Pick email, SMS or a call. Your details stay private.</p>
     </div>
     <div class="how-item">
       <div class="how-num">03</div>
@@ -397,8 +397,8 @@ select,#free-text{border-color:#c9c9c9}
 
 <div class="form-section" id="brief">
   <div class="form-header">
-    <h2 id="form-title">Your buyer brief</h2>
-    <p>Tell us what you're looking for. Agents only ever see your brief if you choose to share it, and never your contact details. Fields marked <span class="req">*</span> are required.</p>
+    <h2 id="form-title">Let's capture your buyer brief</h2>
+    <p>Tell us what you're looking for, by voice or by tapping through a few quick questions. Your brief comes straight to Homebrief.au, and we'll keep an eye out for matching homes, including off-market opportunities. Fields marked <span class="req">*</span> are required.</p>
   </div>
 
   <div class="form-card" id="form-card">
@@ -424,7 +424,7 @@ select,#free-text{border-color:#c9c9c9}
         <p class="vp-sub">In your own words, tell us what you're after. Cover as much of this as you like:</p>
         <ul class="vp-prompts"><li>📍 Suburbs or areas</li><li>🏠 Type of home</li><li>🛏️ Bedrooms and parking</li><li>💰 Your budget</li><li>⭐ Must-haves</li><li>⏱️ When you'd buy</li></ul>
         <p class="vp-example">For example: "A three-bedroom house in Cremorne or Neutral Bay, up to three million. It needs a garden and parking. We're pre-approved and ready now."</p>
-        <div class="vp-notice" role="note"><strong>🔴 Your voice will be recorded</strong>Homebrief.au keeps the audio privately, only to check that the transcript of your brief is right. It's never shared with agents or anyone else. <a href="/privacy#voice">Privacy Policy</a></div>
+        <div class="vp-notice" role="note"><strong>🔴 Your voice will be recorded</strong>Homebrief.au keeps the audio privately, only to check that the transcript of your brief is right. It's never shared with anyone else. <a href="/privacy#voice">Privacy Policy</a></div>
         <div class="consent-item vp-consent"><input type="checkbox" id="v-consent" aria-describedby="err-vconsent"><label for="v-consent"><strong>Required:</strong> I understand my voice will be recorded and kept privately by Homebrief.au to check my brief.</label></div>
         <div class="err" id="err-vconsent" role="alert"></div>
         <button type="button" class="submit-btn vp-start" id="v-start"><span class="mic-dot" aria-hidden="true"></span>Start recording</button>
@@ -453,7 +453,7 @@ select,#free-text{border-color:#c9c9c9}
         <h3 class="vp-title" id="vp-done-title" tabindex="-1">Nice! We've filled in your brief</h3>
         <ul class="heard-list" id="v-heard"></ul>
         <p class="vp-sub" id="v-missing"></p>
-        <button type="button" class="submit-btn" id="v-review">Check my answers →</button>
+        <button type="button" class="submit-btn" id="v-review">Check my answers, question by question →</button>
         <button type="button" class="link-btn" id="v-skip">Looks right, skip to my details</button>
       </section>
     </div>
@@ -464,7 +464,7 @@ select,#free-text{border-color:#c9c9c9}
       <!-- LOCATION -->
       <div class="q-block" id="blk-location">
         <div class="q-label" id="lbl-loc">Where are you looking?</div>
-        <div class="q-hint">Open a region and tap the suburbs you like, across as many regions as you want. You can also type your own suburb or area.</div>
+        <div class="q-hint">Open any regions and tap “All of …” for a whole region, or pick individual suburbs. Choose as many regions and suburbs as you like, and type your own if it isn't listed.</div>
         <div class="location-box" role="group" aria-labelledby="lbl-loc">
           <div class="location-presets" id="loc-presets"></div>
           <div class="location-added" id="loc-added" aria-live="polite"></div>
@@ -622,12 +622,37 @@ select,#free-text{border-color:#c9c9c9}
         <label class="q-label" for="free-text" style="display:block">Anything else? <span class="opt-tag">Optional</span></label>
         <div class="q-hint">School catchment, street preference, anything specific that matters to you.</div>
         <textarea id="free-text" maxlength="2000" style="width:100%;padding:14px 16px;border:1.5px solid #c9c9c9;border-radius:10px;font-size:16px;font-family:inherit;color:var(--black);background:var(--white);outline:none;resize:vertical;min-height:88px;line-height:1.6;transition:border-color .15s;-webkit-appearance:none" placeholder="e.g. Must be in a specific school catchment. Prefer a quiet street. Happy to wait for the right property…" onfocus="this.style.borderColor='#999'" onblur="this.style.borderColor='#c9c9c9'"></textarea>
+        <div class="nv" id="nv">
+          <button type="button" class="nv-open" id="nv-open" aria-expanded="false" aria-controls="nv-panel"><span aria-hidden="true">🎙️</span> Add a voice note</button>
+          <div class="nv-panel" id="nv-panel" hidden>
+            <div class="vp-notice" role="note"><strong>🔴 Your voice will be recorded</strong>Your voice will be recorded and kept privately to help check your brief. It's never shared with anyone else. <a href="/privacy#voice">Privacy Policy</a></div>
+            <div class="consent-item vp-consent" id="nv-consent-row"><input type="checkbox" id="nv-consent" aria-describedby="err-nvconsent"><label for="nv-consent"><strong>Required:</strong> I understand my voice will be recorded and kept privately by Homebrief.au to check my brief.</label></div>
+            <div class="err" id="err-nvconsent" role="alert"></div>
+            <div id="nv-idle">
+              <button type="button" class="submit-btn nv-btn" id="nv-start"><span class="mic-dot" aria-hidden="true"></span>Start recording</button>
+            </div>
+            <div id="nv-rec" hidden>
+              <div class="nv-rec-head"><span class="nv-pulse" aria-hidden="true"></span><span class="nv-time"><span id="nv-timer">0:00</span> <small>/ 3:00</small></span></div>
+              <p class="rec-status" id="nv-status" role="status">Listening…</p>
+              <div class="rec-live nv-live" id="nv-live" aria-live="polite"></div>
+              <button type="button" class="submit-btn nv-btn" id="nv-stop">I'm done ✓</button>
+              <button type="button" class="link-btn" id="nv-cancel">Cancel this recording</button>
+            </div>
+            <div id="nv-done" hidden>
+              <p class="nv-saved" id="nv-saved" role="status">✓ Voice note added. Your words are in the box above, so you can edit them.</p>
+              <div class="vp-audio" id="nv-audio-wrap"><span>Your voice note (kept privately)</span><audio id="nv-audio" controls preload="metadata"></audio></div>
+              <div class="nv-actions"><button type="button" class="link-btn" id="nv-again">Record again</button><button type="button" class="link-btn nv-del" id="nv-delete">Delete voice note</button></div>
+            </div>
+            <p class="vp-support" id="nv-support"></p>
+            <button type="button" class="link-btn" id="nv-close">Close</button>
+          </div>
+        </div>
       </div>
 
       <!-- CONTACT -->
       <div class="q-block" id="blk-contact">
         <div class="q-label">How do we reach you?</div>
-        <div class="q-hint" id="hint-contact">Your contact details are kept private. Agents never see who you are. Add an email or a mobile, or both.</div>
+        <div class="q-hint" id="hint-contact">Your contact details are kept private and only used to get in touch about your brief. Add an email or a mobile, or both.</div>
         <div class="contact-fields">
           <div>
             <label class="field-label" for="hb-name">Name <span class="req">*</span></label>
@@ -669,10 +694,6 @@ select,#free-text{border-color:#c9c9c9}
             <div class="err" id="err-consent" role="alert" style="margin-left:34px"></div>
           </div>
           <div class="consent-item">
-            <input type="checkbox" id="c-share">
-            <label for="c-share"><strong>Optional:</strong> You may share my brief with relevant local agents so they can tell me about homes that suit it. My name and contact details are never included.</label>
-          </div>
-          <div class="consent-item">
             <input type="checkbox" id="c-marketing">
             <label for="c-marketing"><strong>Optional:</strong> Send me occasional property news and updates. I can unsubscribe at any time.</label>
           </div>
@@ -692,7 +713,7 @@ select,#free-text{border-color:#c9c9c9}
       <h3 id="success-title" tabindex="-1">Thanks, your brief is in</h3>
       <div class="next">
         <strong>What happens next</strong>
-        You'll hear from us within 1–2 business days, using the contact methods you chose.
+        We've got your brief and will be in touch when something matching comes up, using the contact methods you chose.
       </div>
       <dl class="summary" id="summary"></dl>
       <p class="summary-note">To change or remove your brief at any time, just reply to any message from us.</p>
@@ -924,7 +945,7 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag); if(cls)n.classNam
 // ── LOCATION ──────────────────────────────────────────
 const PRESETS=['Lower North Shore','Inner West','Eastern Suburbs','Northern Beaches','North West','Hills District','Inner South','South West'];
 const locationSet=new Set();
-const MAX_LOCATIONS=60;
+// No cap on how many regions or suburbs a buyer can pick.
 const locInput=$('loc-input');
 const locSuggestions=$('loc-suggestions');
 const locAdded=$('loc-added');
@@ -954,7 +975,7 @@ function renderLocationTags(){
 
 function addLocationValue(raw){
   const val=normaliseLocation(raw);
-  if(!val||locationSet.has(val)||locationSet.size>=MAX_LOCATIONS) return false;
+  if(!val||locationSet.has(val)) return false;
   locationSet.add(val);
   expandRegionFor(val);
   renderLocationTags();
@@ -1009,7 +1030,7 @@ REGION_GROUPS.forEach(function(g,idx){
     const every=g.suburbs.every(function(x){return locationSet.has(x);});
     if(every){ g.suburbs.forEach(function(x){ locationSet.delete(x); }); renderLocationTags(); }
     else {
-      g.suburbs.forEach(function(x){ if(!locationSet.has(x) && locationSet.size<MAX_LOCATIONS) locationSet.add(x); });
+      g.suburbs.forEach(function(x){ if(!locationSet.has(x)) locationSet.add(x); });
       renderLocationTags(); $('err-locations').textContent='';
     }
   });
@@ -1437,7 +1458,7 @@ function buildPayload(){
     phone:normaliseAuMobile($('hb-phone').value),
     contact_preferences:groupValues('contact_preferences'),
     consent_contact:$('c-contact').checked,
-    consent_share_agents:$('c-share').checked,
+    consent_share_agents:false,   // Nick-only version: the agent-sharing option is not offered
     consent_marketing:$('c-marketing').checked,
     source_url:window.location.href,
     source:SUBMISSION_SOURCE,
@@ -1539,7 +1560,6 @@ function showSuccess(p){
     addRow(dl,'Property to sell',p.has_property_to_sell);
     addRow(dl,'Contact',[p.name,p.email,p.phone].filter(Boolean).join(' · '));
     addRow(dl,'Reach you by',p.contact_preferences);
-    addRow(dl,'Shared with agents',p.consent_share_agents?'Yes, without your contact details':'No');
   }
   $('form-body').parentElement.style.display='none';
   $('success-card').style.display='block';
@@ -1626,7 +1646,7 @@ function applySign(){
   fh.textContent='';
   const h1=el('h1',null,'Still looking?'); h1.style.cssText='font-size:clamp(24px,5.5vw,34px);font-weight:700;letter-spacing:-0.035em;line-height:1.12;margin-bottom:8px';
   fh.appendChild(h1);
-  const p=el('p',null,(c?fullAddr+' has sold. ':'')+"Tell us what you're looking for and we'll let you know about similar homes, including ones that never hit the portals.");
+  const p=el('p',null,"Let's capture your buyer brief. Tell us what you're looking for and we'll keep an eye out for matching homes, including ones that never hit the portals.");
   fh.appendChild(p);
   const req=el('p',null,'Fields marked * are required.'); req.style.cssText='font-size:13px;margin-top:6px';
   fh.appendChild(req);

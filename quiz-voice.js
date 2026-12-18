@@ -1,4 +1,4 @@
-/* Homebrief.au preview 4: quiz-style steps + "Say your brief" voice option.
+/* Homebrief.au preview 5: quiz-style steps + "Say your brief" voice option + notes voice note, Nick-only copy.
    Loaded after the main script, so it uses its globals (locationSet, budgetSlider, featState, validators…). */
 (function(){
 'use strict';
@@ -38,6 +38,7 @@ function validateStep(i){
 }
 function show(i,opts){
   opts=opts||{};
+  if(blocks[cur]&&blocks[cur].dataset.step==='notes'&&i!==cur) nFinishIfRecording();
   cur=Math.max(0,Math.min(blocks.length-1,i));
   blocks.forEach(function(b,j){ b.classList.toggle('qz-active',j===cur); });
   var last=cur===blocks.length-1;
@@ -106,6 +107,7 @@ function renderGlance(){
 function interceptSubmit(){
   if(!quizOn) return false;
   if(cur<blocks.length-1){ if(validateStep(cur)) show(cur+1); return true; }
+  if(nRecording){ nFinish().then(function(){ form.requestSubmit?form.requestSubmit():$('submit-btn').click(); }); return true; }
   return false;
 }
 function showFor(node){
@@ -291,22 +293,172 @@ $('v-fill').addEventListener('click',function(){
 $('v-review').addEventListener('click',function(){ startQuiz(0); });
 $('v-skip').addEventListener('click',function(){ var i=ids.indexOf('contact'); startQuiz(locationSet.size?i:0); });
 
-// Upload the recording (if any) through the anon client. Insert-only bucket; returns the path or null.
-async function uploadRecording(briefId){
-  if(method!=='voice'||!V.used||!V.consent||!V.blob||!supabaseClient) return null;
-  if(V.blob.size>10*1024*1024) return null;
-  var path=briefId+'/voice-'+Date.now()+'.'+(V.ext||'webm');
+// ── NOTES VOICE NOTE (preview 5) ─────────────
+// Optional voice note on the "Anything else?" step. Separate recorder state from the opening "Say your brief" recording.
+var N={blob:null,mime:null,ext:null,url:null,consent:false,transcript:'',inserted:''};
+var nRec=null, nSR=null, nStream=null, nChunks=[], nT0=0, nTimer=null, nFinal='', nRecording=false, nSrOk=!!SR, nStopping=null;
+(function(){
+  var n=$('nv-support');
+  if(!canRecord){ n.textContent='Recording isn\u2019t available in this browser, but you can still type your notes above.'; $('nv-start').disabled=true; }
+  else if(!SR) n.textContent='This browser can record but can\u2019t transcribe live. We\u2019ll keep your recording, and you can type your notes above.';
+})();
+function nShow(id){ ['nv-idle','nv-rec','nv-done'].forEach(function(s){ $(s).hidden=(s!==id); }); }
+function nOpen(open){
+  $('nv-panel').hidden=!open;
+  $('nv-open').setAttribute('aria-expanded',open?'true':'false');
+  if(open){
+    // Already agreed to recording at the start? Pre-tick the same consent here.
+    if(!N.consent && ($('v-consent').checked || V.consent)){ $('nv-consent').checked=true; }
+    if(!$('nv-done').hidden || N.blob) nShow('nv-done');
+  }
+}
+$('nv-open').addEventListener('click',function(){ nOpen($('nv-panel').hidden); });
+$('nv-close').addEventListener('click',function(){ if(nRecording) nFinish(); nOpen(false); $('nv-open').focus(); });
+$('nv-consent').addEventListener('change',function(){ $('err-nvconsent').textContent=''; });
+function nLive(interim){
+  var live=$('nv-live'); live.textContent='';
+  live.appendChild(document.createTextNode(nFinal));
+  if(interim) live.appendChild(el('span','interim',' '+interim));
+  if(!nFinal&&!interim) live.appendChild(el('span','interim',SR&&nSrOk?'Your words will appear here as you talk\u2026':'Recording\u2026'));
+  live.scrollTop=live.scrollHeight;
+}
+function nStartSR(){
+  if(!SR||!nSrOk) return;
   try{
-    var res=await supabaseClient.storage.from('brief-recordings').upload(path,V.blob,{contentType:V.mime||'audio/webm',upsert:false,cacheControl:'3600'});
+    nSR=new SR(); nSR.lang='en-AU'; nSR.continuous=true; nSR.interimResults=true; nSR.maxAlternatives=1;
+    nSR.onresult=function(e){
+      var interim='';
+      for(var i=e.resultIndex;i<e.results.length;i++){
+        var tx=e.results[i][0].transcript;
+        if(e.results[i].isFinal) nFinal=(nFinal+' '+tx).replace(/\s+/g,' ').trim(); else interim+=tx;
+      }
+      nLive(interim);
+    };
+    nSR.onerror=function(e){
+      if(e.error==='no-speech'||e.error==='aborted') return;
+      nSrOk=false; $('nv-status').textContent='Live transcription stopped. We\u2019re still recording; you can type your notes above.';
+    };
+    nSR.onend=function(){ if(nRecording&&nSrOk){ try{ nSR.start(); }catch(x){} } };
+    nSR.start();
+  }catch(e){ nSrOk=false; }
+}
+async function nStart(){
+  if(!$('nv-consent').checked){ $('err-nvconsent').textContent='Please tick the box so we can record you, or just type your notes above.'; $('nv-consent').focus(); return; }
+  N.consent=true;
+  if(!canRecord) return;
+  nFinal=''; nChunks=[]; nSrOk=!!SR; nLive('');
+  nShow('nv-rec'); $('nv-status').textContent='Starting the microphone\u2026';
+  try{ nStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}); }
+  catch(e){ nShow(N.blob?'nv-done':'nv-idle'); $('nv-support').textContent='We couldn\u2019t use your microphone, so nothing was recorded. You can type your notes above instead.'; return; }
+  var mime=pickMime();
+  try{ nRec=mime?new MediaRecorder(nStream,{mimeType:mime,audioBitsPerSecond:48000}):new MediaRecorder(nStream); }catch(e){ nRec=new MediaRecorder(nStream); }
+  var thisRec=nRec;
+  nRec.ondataavailable=function(e){ if(e.data&&e.data.size) nChunks.push(e.data); };
+  nStopping=new Promise(function(resolve){ thisRec.onstop=function(){
+    var type=(thisRec.mimeType||mime||'audio/webm');
+    if(nChunks.length){ N.blob=new Blob(nChunks,{type:type.split(';')[0]}); N.mime=type.split(';')[0]; N.ext=extFor(type); }
+    if(N.url) URL.revokeObjectURL(N.url);
+    if(N.blob){ N.url=URL.createObjectURL(N.blob); $('nv-audio').src=N.url; $('nv-audio-wrap').hidden=false; } else $('nv-audio-wrap').hidden=true;
+    resolve();
+  }; });
+  nRec.start(1000);
+  nRecording=true; nT0=Date.now(); $('nv-timer').textContent='0:00';
+  $('nv-status').textContent=(SR&&nSrOk)?'Listening\u2026 speak naturally. Tap \u201cI\u2019m done\u201d when you\u2019ve finished.':'Recording\u2026';
+  nStartSR();
+  clearInterval(nTimer);
+  nTimer=setInterval(function(){
+    var s=(Date.now()-nT0)/1000; $('nv-timer').textContent=fmtT(Math.min(s,MAX_SECS));
+    if(s>=MAX_SECS-15) $('nv-status').textContent='15 seconds left\u2026';
+    if(s>=MAX_SECS) nFinish();
+  },250);
+}
+function nStopTracks(){
+  nRecording=false; clearInterval(nTimer);
+  try{ if(nSR) nSR.stop(); }catch(e){}
+  try{ if(nRec&&nRec.state!=='inactive') nRec.stop(); }catch(e){}
+  if(nStream) nStream.getTracks().forEach(function(t){ t.stop(); });
+}
+// Put the transcript into the notes box (replacing an earlier voice-note transcript if it's still there).
+function nInsertTranscript(text){
+  if(!text) return;
+  var ta=$('free-text'), v=ta.value;
+  if(N.inserted && v.indexOf(N.inserted)>=0) v=v.replace(N.inserted,'').replace(/\n{3,}/g,'\n\n').trim();
+  v=v.replace(/\s+$/,'');
+  var add=(v?(v+(/[.!?]$/.test(v)?' ':'\n')):'')+text;
+  ta.value=add.slice(0,2000);
+  N.inserted=text;
+}
+async function nFinish(){
+  if(!nRecording && !nStopping) return;
+  nStopTracks();
+  if(nStopping){ await Promise.race([nStopping,new Promise(function(r){setTimeout(r,3000);})]); }
+  nStopping=null;
+  // give speech recognition a moment to deliver its last final result
+  await new Promise(function(r){ setTimeout(r,350); });
+  if(!N.blob){ nShow('nv-idle'); $('nv-support').textContent='Nothing was recorded. Try again, or type your notes above.'; return; }
+  N.transcript=nFinal.trim().slice(0,5000);
+  if(N.transcript){ nInsertTranscript(N.transcript); $('nv-saved').textContent='\u2713 Voice note added. Your words are in the box above, so you can edit them.'; }
+  else $('nv-saved').textContent='\u2713 Voice note saved. We didn\u2019t catch any words, so please type your notes in the box above.';
+  $('nv-open').innerHTML='<span aria-hidden="true">\uD83C\uDF99\uFE0F</span> Voice note added \u00b7 listen or change';
+  nShow('nv-done');
+}
+function nDiscard(){
+  if(nRecording) nStopTracks();
+  nStopping=null;
+  N.blob=null; N.transcript='';
+  if(N.url){ URL.revokeObjectURL(N.url); N.url=null; }
+  $('nv-audio').removeAttribute('src');
+  var ta=$('free-text');
+  if(N.inserted && ta.value.indexOf(N.inserted)>=0) ta.value=ta.value.replace(N.inserted,'').replace(/\n{3,}/g,'\n\n').trim();
+  N.inserted='';
+  $('nv-open').innerHTML='<span aria-hidden="true">\uD83C\uDF99\uFE0F</span> Add a voice note';
+  nShow('nv-idle');
+}
+$('nv-start').addEventListener('click',nStart);
+$('nv-stop').addEventListener('click',nFinish);
+$('nv-cancel').addEventListener('click',function(){ nStopTracks(); nStopping=null; nChunks=[]; nShow(N.blob?'nv-done':'nv-idle'); });
+$('nv-again').addEventListener('click',function(){ nStart(); });
+$('nv-delete').addEventListener('click',nDiscard);
+// If the buyer moves on while still recording, finish and keep the note.
+function nFinishIfRecording(){ return nRecording ? nFinish() : Promise.resolve(); }
+
+async function uploadBlob(briefId,blob,mime,ext,prefix){
+  if(!blob||blob.size>10*1024*1024||!supabaseClient) return null;
+  var path=briefId+'/'+prefix+'-'+Date.now()+'.'+(ext||'webm');
+  try{
+    var res=await supabaseClient.storage.from('brief-recordings').upload(path,blob,{contentType:mime||'audio/webm',upsert:false,cacheControl:'3600'});
     if(res.error){ console.error('recording upload',res.error); return null; }
     return path;
   }catch(e){ console.error(e); return null; }
 }
-function voiceFields(){
-  return method==='voice'&&V.used?{brief_method:'voice',voice_transcript:V.transcript}:{brief_method:'quiz'};
+
+// Upload recording(s) through the anon client. Insert-only bucket; returns the path to store, or null.
+// voice_recording_path holds ONE path (DB format check), so:
+//   - opening voice brief only  -> <id>/voice-<ts>.<ext>
+//   - notes voice note only     -> <id>/notes-<ts>.<ext>
+//   - both                      -> both files are uploaded; the column stores the opening voice brief path.
+//                                  The notes clip sits in the same folder as <id>/notes-<ts>.<ext>.
+async function uploadRecording(briefId){
+  await nFinishIfRecording();
+  var startPath=null, notesPath=null;
+  if(method==='voice'&&V.used&&V.consent&&V.blob) startPath=await uploadBlob(briefId,V.blob,V.mime,V.ext,'voice');
+  if(N.blob&&N.consent) notesPath=await uploadBlob(briefId,N.blob,N.mime,N.ext,'notes');
+  N.uploadedPath=notesPath;
+  return startPath||notesPath;
 }
-function done(){ pick.hidden=true; vp.hidden=true; nav.hidden=true; top.hidden=true; if(V.url){ URL.revokeObjectURL(V.url); } }
+function voiceFields(){
+  var isVoice=method==='voice'&&V.used;
+  var out={brief_method:isVoice?'voice':'quiz'};
+  var startT=isVoice?(V.transcript||'').trim():'';
+  var notesT=(N.blob&&N.consent)?(N.transcript||'').trim():'';
+  var hasNote=!!(N.blob&&N.consent);
+  if(startT&&hasNote) out.voice_transcript=('Voice brief:\n'+startT+'\n\nNotes voice note:\n'+(notesT||'(no words transcribed)')).slice(0,10000);
+  else if(startT) out.voice_transcript=startT;
+  else if(hasNote) out.voice_transcript=('Notes voice note:\n'+(notesT||'(no words transcribed)')).slice(0,10000);
+  return out;
+}
+function done(){ if(N.url){ URL.revokeObjectURL(N.url); } pick.hidden=true; vp.hidden=true; nav.hidden=true; top.hidden=true; if(V.url){ URL.revokeObjectURL(V.url); } }
 
 form.hidden=true;
-window.HBQuiz={interceptSubmit:interceptSubmit, showFor:showFor, uploadRecording:uploadRecording, voiceFields:voiceFields, done:done, start:startQuiz, _V:V, _applyParsed:applyParsed, _method:function(m){ if(m){method=m;} return method; }};
+window.HBQuiz={interceptSubmit:interceptSubmit, showFor:showFor, uploadRecording:uploadRecording, voiceFields:voiceFields, done:done, start:startQuiz, _V:V, _applyParsed:applyParsed, _N:N, _method:function(m){ if(m){method=m;} return method; }};
 })();
