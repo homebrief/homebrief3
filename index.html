@@ -115,8 +115,9 @@ nav{display:flex;align-items:center;justify-content:center;padding:20px 24px;bor
 .counter-val{min-width:48px;text-align:center;font-size:15px;font-weight:700;pointer-events:none}
 
 /* FEATURE CARDS — 3-state tap cycle */
-.feat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-@media(max-width:380px){.feat-grid{grid-template-columns:1fr 1fr}}
+/* 16 cards: 2 columns on phones, 4 columns on wider screens, so no row is left short */
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:600px){.feat-grid{grid-template-columns:repeat(4,1fr)}}
 
 .feat-card{
   position:relative;
@@ -398,81 +399,27 @@ select,#free-text{border-color:#c9c9c9}
 <div class="form-section" id="brief">
   <div class="form-header">
     <h2 id="form-title">Let's capture your buyer brief</h2>
-    <p>Tell us what you're looking for, by voice or by tapping through a few quick questions. Your brief comes straight to Homebrief.au, and we'll keep an eye out for matching homes, including off-market opportunities. Fields marked <span class="req">*</span> are required.</p>
+    <p>Tell us what you're looking for by tapping through a few quick questions. Your brief comes straight to Homebrief.au, and we'll keep an eye out for matching homes, including off-market opportunities. Fields marked <span class="req">*</span> are required.</p>
   </div>
 
   <div class="form-card" id="form-card">
-    <div id="mode-pick" class="mode-pick">
-      <p class="mode-lead">How would you like to tell us?</p>
-      <button type="button" class="mode-card primary" id="pick-voice">
-        <span class="mode-icon" aria-hidden="true">🎙️</span>
-        <span class="mode-text"><strong>Say your brief</strong><small>Talk for a minute. We'll fill in the form for you to check.</small></span>
-        <span class="mode-go" aria-hidden="true">→</span>
-      </button>
-      <button type="button" class="mode-card" id="pick-quiz">
-        <span class="mode-icon" aria-hidden="true">👆</span>
-        <span class="mode-text"><strong>Answer a few questions</strong><small>Tap through quick screens. About two minutes.</small></span>
-        <span class="mode-go" aria-hidden="true">→</span>
-      </button>
-      <p class="mode-foot">Free for buyers · No obligation · Your contact details stay private</p>
-    </div>
-
-    <div id="voice-panel" class="voice-panel" hidden>
-      <div class="vp-top"><button type="button" class="qz-back" id="vp-back">← Back</button></div>
-      <section class="vp-step" id="vp-intro" aria-labelledby="vp-intro-title">
-        <h3 class="vp-title" id="vp-intro-title" tabindex="-1">Say your brief</h3>
-        <p class="vp-sub">In your own words, tell us what you're after. Cover as much of this as you like:</p>
-        <ul class="vp-prompts"><li>📍 Suburbs or areas</li><li>🏠 Type of home</li><li>🛏️ Bedrooms and parking</li><li>💰 Your budget</li><li>⭐ Must-haves</li><li>⏱️ When you'd buy</li></ul>
-        <p class="vp-example">For example: "A three-bedroom house in Cremorne or Neutral Bay, up to three million. It needs a garden and parking. We're pre-approved and ready now."</p>
-        <div class="vp-notice" role="note"><strong>🔴 Your voice will be recorded</strong>Homebrief.au keeps the audio privately, only to check that the transcript of your brief is right. It's never shared with anyone else. <a href="/privacy#voice">Privacy Policy</a></div>
-        <div class="consent-item vp-consent"><input type="checkbox" id="v-consent" aria-describedby="err-vconsent"><label for="v-consent"><strong>Required:</strong> I understand my voice will be recorded and kept privately by Homebrief.au to check my brief.</label></div>
-        <div class="err" id="err-vconsent" role="alert"></div>
-        <button type="button" class="submit-btn vp-start" id="v-start"><span class="mic-dot" aria-hidden="true"></span>Start recording</button>
-        <button type="button" class="link-btn" id="v-type">Prefer to type it instead?</button>
-        <p class="vp-support" id="v-support"></p>
-      </section>
-      <section class="vp-step" id="vp-rec" hidden aria-label="Recording">
-        <div class="rec-orb" aria-hidden="true"><span>🎙️</span></div>
-        <div class="rec-time"><span id="v-timer">0:00</span> <small>/ 3:00</small></div>
-        <p class="rec-status" id="v-status" role="status">Listening…</p>
-        <div class="rec-live" id="v-live" aria-live="polite"></div>
-        <textarea id="v-typed" class="vp-text" hidden maxlength="5000" aria-label="Type the main points of your brief" placeholder="Type the main points here, e.g. 3-bed house, Cremorne, up to $3m, needs a garden"></textarea>
-        <button type="button" class="submit-btn" id="v-stop">I'm done ✓</button>
-        <button type="button" class="link-btn" id="v-cancel">Cancel and delete this recording</button>
-      </section>
-      <section class="vp-step" id="vp-check" hidden aria-labelledby="vp-check-title">
-        <h3 class="vp-title" id="vp-check-title" tabindex="-1">Here's what we heard</h3>
-        <p class="vp-sub">Fix any words we got wrong, then we'll fill in your brief for you.</p>
-        <textarea id="v-text" class="vp-text" maxlength="5000" aria-label="Your brief in your own words" aria-describedby="err-vtext" placeholder="e.g. A three-bedroom house in Cremorne or Neutral Bay, up to $3 million. Needs a garden and parking."></textarea>
-        <div class="err" id="err-vtext" role="alert"></div>
-        <div class="vp-audio" id="v-audio-wrap" hidden><span>Your recording (kept privately)</span><audio id="v-audio" controls preload="metadata"></audio></div>
-        <button type="button" class="submit-btn" id="v-fill">Fill in my brief →</button>
-        <button type="button" class="link-btn" id="v-again">Record again</button>
-      </section>
-      <section class="vp-step" id="vp-done" hidden aria-labelledby="vp-done-title">
-        <h3 class="vp-title" id="vp-done-title" tabindex="-1">Nice! We've filled in your brief</h3>
-        <ul class="heard-list" id="v-heard"></ul>
-        <p class="vp-sub" id="v-missing"></p>
-        <button type="button" class="submit-btn" id="v-review">Check my answers, question by question →</button>
-        <button type="button" class="link-btn" id="v-skip">Looks right, skip to my details</button>
-      </section>
-    </div>
-
     <form id="brief-form" novalidate autocomplete="on">
     <div id="form-body">
 
       <!-- LOCATION -->
       <div class="q-block" id="blk-location">
         <div class="q-label" id="lbl-loc">Where are you looking?</div>
-        <div class="q-hint">Open any regions and tap “All of …” for a whole region, or pick individual suburbs. Choose as many regions and suburbs as you like, and type your own if it isn't listed.</div>
-        <div class="location-box" role="group" aria-labelledby="lbl-loc">
-          <div class="location-presets" id="loc-presets"></div>
-          <div class="location-added" id="loc-added" aria-live="polite"></div>
-          <div class="location-input-row">
-            <input type="text" id="loc-input" placeholder="Start typing a suburb, LGA or area…" autocomplete="off" aria-label="Add a suburb, LGA or area" maxlength="60">
-            <button type="button" class="loc-add-btn" id="loc-add">Add</button>
+        <div class="q-hint">Search for any suburb, or tick “All” for a whole region. Pick as many regions and suburbs as you like.</div>
+        <div class="location-box lp" role="group" aria-labelledby="lbl-loc">
+          <div class="lp-search">
+            <span class="lp-search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="loc-input" placeholder="Search or add a suburb or region…" autocomplete="off" aria-label="Search or add a suburb or region" maxlength="60" role="combobox" aria-autocomplete="list" aria-controls="loc-suggestions" aria-expanded="false">
+            <div class="location-suggestions" id="loc-suggestions" role="listbox"></div>
           </div>
-          <div class="location-suggestions" id="loc-suggestions"></div>
+          <div class="location-added" id="loc-added" aria-live="polite"></div>
+          <p class="loc-note" id="loc-note" role="status" aria-live="polite"></p>
+          <div class="lp-regions-label">Or pick whole regions or suburbs below</div>
+          <div class="location-presets" id="loc-presets"></div>
         </div>
         <div class="err" id="err-locations" role="alert"></div>
       </div>
@@ -622,31 +569,6 @@ select,#free-text{border-color:#c9c9c9}
         <label class="q-label" for="free-text" style="display:block">Anything else? <span class="opt-tag">Optional</span></label>
         <div class="q-hint">School catchment, street preference, anything specific that matters to you.</div>
         <textarea id="free-text" maxlength="2000" style="width:100%;padding:14px 16px;border:1.5px solid #c9c9c9;border-radius:10px;font-size:16px;font-family:inherit;color:var(--black);background:var(--white);outline:none;resize:vertical;min-height:88px;line-height:1.6;transition:border-color .15s;-webkit-appearance:none" placeholder="e.g. Must be in a specific school catchment. Prefer a quiet street. Happy to wait for the right property…" onfocus="this.style.borderColor='#999'" onblur="this.style.borderColor='#c9c9c9'"></textarea>
-        <div class="nv" id="nv">
-          <button type="button" class="nv-open" id="nv-open" aria-expanded="false" aria-controls="nv-panel"><span aria-hidden="true">🎙️</span> Add a voice note</button>
-          <div class="nv-panel" id="nv-panel" hidden>
-            <div class="vp-notice" role="note"><strong>🔴 Your voice will be recorded</strong>Your voice will be recorded and kept privately to help check your brief. It's never shared with anyone else. <a href="/privacy#voice">Privacy Policy</a></div>
-            <div class="consent-item vp-consent" id="nv-consent-row"><input type="checkbox" id="nv-consent" aria-describedby="err-nvconsent"><label for="nv-consent"><strong>Required:</strong> I understand my voice will be recorded and kept privately by Homebrief.au to check my brief.</label></div>
-            <div class="err" id="err-nvconsent" role="alert"></div>
-            <div id="nv-idle">
-              <button type="button" class="submit-btn nv-btn" id="nv-start"><span class="mic-dot" aria-hidden="true"></span>Start recording</button>
-            </div>
-            <div id="nv-rec" hidden>
-              <div class="nv-rec-head"><span class="nv-pulse" aria-hidden="true"></span><span class="nv-time"><span id="nv-timer">0:00</span> <small>/ 3:00</small></span></div>
-              <p class="rec-status" id="nv-status" role="status">Listening…</p>
-              <div class="rec-live nv-live" id="nv-live" aria-live="polite"></div>
-              <button type="button" class="submit-btn nv-btn" id="nv-stop">I'm done ✓</button>
-              <button type="button" class="link-btn" id="nv-cancel">Cancel this recording</button>
-            </div>
-            <div id="nv-done" hidden>
-              <p class="nv-saved" id="nv-saved" role="status">✓ Voice note added. Your words are in the box above, so you can edit them.</p>
-              <div class="vp-audio" id="nv-audio-wrap"><span>Your voice note (kept privately)</span><audio id="nv-audio" controls preload="metadata"></audio></div>
-              <div class="nv-actions"><button type="button" class="link-btn" id="nv-again">Record again</button><button type="button" class="link-btn nv-del" id="nv-delete">Delete voice note</button></div>
-            </div>
-            <p class="vp-support" id="nv-support"></p>
-            <button type="button" class="link-btn" id="nv-close">Close</button>
-          </div>
-        </div>
       </div>
 
       <!-- CONTACT -->
@@ -942,46 +864,14 @@ try{ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHAB
 const $=(id)=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n;};
 
-// ── LOCATION ──────────────────────────────────────────
-const PRESETS=['Lower North Shore','Inner West','Eastern Suburbs','Northern Beaches','North West','Hills District','Inner South','South West'];
+// ── LOCATION (preview 5b redesign) ──────────────────────────
+// Whole regions are stored as the region name (e.g. "Lower North Shore"); individual suburbs by name.
+// A whole region and its own suburbs are never stored together (smart sync removes duplicates).
 const locationSet=new Set();
 // No cap on how many regions or suburbs a buyer can pick.
 const locInput=$('loc-input');
 const locSuggestions=$('loc-suggestions');
 const locAdded=$('loc-added');
-
-function normaliseLocation(val){ return (val||'').replace(/[<>]/g,'').trim().replace(/\s+/g,' ').slice(0,60); }
-
-function setPressed(node,on){ node.classList.toggle('on',on); node.setAttribute('aria-pressed',on?'true':'false'); }
-
-function syncPresetButtons(){
-  document.querySelectorAll('#loc-presets .chip').forEach(function(b){ setPressed(b,locationSet.has(b.dataset.value)); });
-}
-
-function renderLocationTags(){
-  locAdded.textContent='';
-  locationSet.forEach(function(val){
-    const tag=el('button','loc-tag');
-    tag.type='button';
-    tag.setAttribute('aria-label','Remove '+val);
-    tag.appendChild(document.createTextNode(val+' '));
-    tag.appendChild(el('span','x','×'));
-    tag.addEventListener('click',function(){ locationSet.delete(val); renderLocationTags(); syncPresetButtons(); });
-    locAdded.appendChild(tag);
-  });
-  syncPresetButtons();
-  syncRegionCounts();
-}
-
-function addLocationValue(raw){
-  const val=normaliseLocation(raw);
-  if(!val||locationSet.has(val)) return false;
-  locationSet.add(val);
-  expandRegionFor(val);
-  renderLocationTags();
-  $('err-locations').textContent='';
-  return true;
-}
 
 const REGION_GROUPS=[
   {name:'Lower North Shore', suburbs:['Neutral Bay','Cremorne','Cremorne Point','Kirribilli','Milsons Point','Lavender Bay','McMahons Point','Waverton','Wollstonecraft','Crows Nest','North Sydney','Cammeray','Mosman','Northbridge','Willoughby','Naremburn','Artarmon','St Leonards','Lane Cove','Lane Cove North','Lane Cove West','Longueville','Northwood','Greenwich','Riverview','Castlecrag','Castle Cove','Middle Cove']},
@@ -994,18 +884,87 @@ const REGION_GROUPS=[
 const OTHER_REGIONS=['North West','Hills District','Inner South','South West'];
 const regionEls=[];
 
-function toggleLocation(name){
-  if(locationSet.has(name)) locationSet.delete(name); else addLocationValue(name);
+function normaliseLocation(val){ return (val||'').replace(/[<>]/g,'').trim().replace(/\s+/g,' ').slice(0,60); }
+function setPressed(node,on){ node.classList.toggle('on',on); node.setAttribute('aria-pressed',on?'true':'false'); }
+function groupOfSuburb(name){ const k=name.toLowerCase(); return REGION_GROUPS.find(function(g){ return g.suburbs.some(function(x){return x.toLowerCase()===k;}); })||null; }
+function groupByName(name){ const k=name.toLowerCase(); return REGION_GROUPS.find(function(g){ return g.name.toLowerCase()===k; })||null; }
+function isWholeArea(name){ return !!groupByName(name) || OTHER_REGIONS.some(function(x){return x.toLowerCase()===name.toLowerCase();}); }
+// Use the canonical spelling of known suburbs/regions (so "paddington" is saved as "Paddington").
+function canonicalLocation(val){
+  const k=val.toLowerCase();
+  for(const g of REGION_GROUPS){ if(g.name.toLowerCase()===k) return g.name; const s=g.suburbs.find(function(x){return x.toLowerCase()===k;}); if(s) return s; }
+  const o=OTHER_REGIONS.find(function(x){return x.toLowerCase()===k;}); if(o) return o;
+  const l=locationOptions.find(function(x){return x.toLowerCase()===k;}); if(l) return l;
+  // Custom entry typed all in lower case: capitalise each word.
+  if(val===k) return val.replace(/(^|[\s\-'])([a-z])/g,function(m,a,c){return a+c.toUpperCase();});
+  return val;
+}
+function hasCI(val){ const k=val.toLowerCase(); for(const v of locationSet){ if(v.toLowerCase()===k) return true; } return false; }
+
+// Select a whole region: store the region once and drop any of its suburbs picked separately.
+function selectWholeRegion(g){
+  g.suburbs.forEach(function(x){ locationSet.delete(x); });
+  locationSet.add(g.name);
+}
+function clearWholeRegion(g){ locationSet.delete(g.name); }
+function toggleWholeRegion(g){ if(locationSet.has(g.name)) clearWholeRegion(g); else selectWholeRegion(g); renderLocationTags(); $('err-locations').textContent=''; }
+
+// Tap a suburb chip inside its region.
+function tapSuburb(g,s){
+  if(locationSet.has(g.name)){
+    // Whole region is on: tapping a suburb switches to just that suburb.
+    locationSet.delete(g.name);
+    locationSet.add(s);
+  } else if(locationSet.has(s)){
+    locationSet.delete(s);
+  } else {
+    locationSet.add(s);
+    // If every suburb is now picked, store it as the whole region instead.
+    if(g.suburbs.every(function(x){return locationSet.has(x);})) selectWholeRegion(g);
+  }
+  renderLocationTags(); $('err-locations').textContent='';
+}
+
+function renderLocationTags(){
+  locAdded.textContent='';
+  locationSet.forEach(function(val){
+    const whole=isWholeArea(val);
+    const tag=el('button','loc-tag'+(whole?' whole':''));
+    tag.type='button';
+    tag.setAttribute('aria-label','Remove '+(whole?'all of ':'')+val);
+    tag.appendChild(document.createTextNode(val+(whole?' (all)':'')+' '));
+    tag.appendChild(el('span','x','×'));
+    tag.addEventListener('click',function(){ locationSet.delete(val); renderLocationTags(); });
+    locAdded.appendChild(tag);
+  });
+  syncRegions();
+}
+
+// Add an area/suburb by name (search, custom entry, sold-sign prefill). Returns true if the selection changed.
+function addLocationValue(raw, opts){
+  opts=opts||{};
+  let val=normaliseLocation(raw);
+  if(!val) return false;
+  val=canonicalLocation(val);
+  const g=groupByName(val);
+  if(g){ if(locationSet.has(g.name) && g.suburbs.every(function(x){return !locationSet.has(x);})) return false; selectWholeRegion(g); }
+  else {
+    const pg=groupOfSuburb(val);
+    if(pg && locationSet.has(pg.name)){ if(!opts.silent) showLocNote(val+' is already included in all of '+pg.name+'.'); return false; }
+    if(hasCI(val)) return false;
+    locationSet.add(val);
+    if(pg && pg.suburbs.every(function(x){return locationSet.has(x);})) selectWholeRegion(pg);
+  }
   renderLocationTags();
+  $('err-locations').textContent='';
+  return true;
 }
-function makeChip(name){
-  const b=el('button','chip',name);
-  b.type='button'; b.dataset.value=name; b.setAttribute('aria-pressed','false');
-  b.addEventListener('click',function(){ toggleLocation(name); });
-  return b;
-}
+let locNoteTimer=null;
+function showLocNote(msg){ const n=$('loc-note'); if(!n) return; n.textContent=msg; clearTimeout(locNoteTimer); locNoteTimer=setTimeout(function(){ n.textContent=''; },3500); }
+
+// ── region rows ──
 function setRegionOpen(r,open){
-  r.head.setAttribute('aria-expanded',open?'true':'false');
+  r.expand.setAttribute('aria-expanded',open?'true':'false');
   r.body.hidden=!open;
 }
 function expandRegionFor(val){
@@ -1014,88 +973,129 @@ function expandRegionFor(val){
 
 const presetsBox=$('loc-presets');
 REGION_GROUPS.forEach(function(g,idx){
-  const wrap=el('div','region');
-  const head=el('button','region-head'); head.type='button';
+  const wrap=el('div','region rp');
+  const row=el('div','rp-row');
+  const all=el('button','rp-all'); all.type='button';
+  all.appendChild(el('span','rp-box')); all.firstChild.setAttribute('aria-hidden','true');
+  all.appendChild(el('span','rp-all-text','All'));
+  all.setAttribute('aria-pressed','false');
+  all.setAttribute('aria-label','All of '+g.name);
+  all.addEventListener('click',function(){ toggleWholeRegion(g); });
+  const name=el('span','rp-name',g.name);
+  const expand=el('button','rp-expand'); expand.type='button';
   const bodyId='region-body-'+idx;
-  head.setAttribute('aria-controls',bodyId);
-  head.appendChild(el('span','region-name',g.name));
-  const count=el('span','region-count','');
-  head.appendChild(count);
-  const caret=el('span','region-caret'); caret.setAttribute('aria-hidden','true'); head.appendChild(caret);
+  expand.setAttribute('aria-controls',bodyId);
+  const count=el('span','rp-count','');
+  expand.appendChild(el('span','rp-expand-text','Suburbs'));
+  expand.appendChild(count);
+  const caret=el('span','region-caret'); caret.setAttribute('aria-hidden','true'); expand.appendChild(caret);
+  expand.addEventListener('click',function(){ setRegionOpen(r, r.body.hidden); });
+  name.addEventListener('click',function(){ setRegionOpen(r, r.body.hidden); });
+  row.appendChild(all); row.appendChild(name); row.appendChild(expand);
   const body=el('div','region-body'); body.id=bodyId;
-  const actions=el('div','region-actions');
-  const all=el('button','region-all','Select all');
-  all.type='button'; all.setAttribute('aria-label','Select all suburbs in '+g.name);
-  all.addEventListener('click',function(){
-    const every=g.suburbs.every(function(x){return locationSet.has(x);});
-    if(every){ g.suburbs.forEach(function(x){ locationSet.delete(x); }); renderLocationTags(); }
-    else {
-      g.suburbs.forEach(function(x){ if(!locationSet.has(x)) locationSet.add(x); });
-      renderLocationTags(); $('err-locations').textContent='';
-    }
-  });
-  actions.appendChild(all);
-  body.appendChild(actions);
+  const note=el('p','rp-note','');
+  body.appendChild(note);
   const chips=el('div','chip-grid region-chips');
-  chips.appendChild(makeChip(g.name));   // whole-region option, e.g. "Lower North Shore"
-  chips.firstChild.textContent='All of '+g.name;
-  chips.firstChild.setAttribute('aria-label','All of '+g.name);
-  g.suburbs.forEach(function(x){ chips.appendChild(makeChip(x)); });
+  const chipEls={};
+  g.suburbs.forEach(function(x){
+    const b=el('button','chip',x); b.type='button'; b.dataset.value=x; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){ tapSuburb(g,x); });
+    chips.appendChild(b); chipEls[x]=b;
+  });
   body.appendChild(chips);
-  const r={group:g,head:head,body:body,count:count,all:all};
-  head.addEventListener('click',function(){ setRegionOpen(r, body.hidden); });
-  setRegionOpen(r, idx===0);
-  wrap.appendChild(head); wrap.appendChild(body);
+  const r={group:g,wrap:wrap,all:all,expand:expand,body:body,count:count,note:note,chips:chipEls};
+  setRegionOpen(r,false);
+  wrap.appendChild(row); wrap.appendChild(body);
   presetsBox.appendChild(wrap);
   regionEls.push(r);
 });
 (function(){
   const other=el('div','region-other');
-  other.appendChild(el('div','region-other-label','Other areas'));
+  other.appendChild(el('div','region-other-label','Other broad areas'));
   const chips=el('div','chip-grid');
-  OTHER_REGIONS.forEach(function(x){ chips.appendChild(makeChip(x)); });
+  OTHER_REGIONS.forEach(function(x){
+    const b=el('button','chip',x); b.type='button'; b.dataset.value=x; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){ if(locationSet.has(x)) locationSet.delete(x); else locationSet.add(x); renderLocationTags(); $('err-locations').textContent=''; });
+    chips.appendChild(b);
+  });
   other.appendChild(chips);
   presetsBox.appendChild(other);
 })();
 
-function syncRegionCounts(){
+function syncRegions(){
   regionEls.forEach(function(r){
     const g=r.group;
-    const n=g.suburbs.filter(function(x){return locationSet.has(x);}).length + (locationSet.has(g.name)?1:0);
-    r.count.textContent=n?String(n):'';
-    r.count.classList.toggle('has',n>0);
-    r.head.setAttribute('aria-label', g.name+(n?', '+n+' selected':''));
-    const every=g.suburbs.every(function(x){return locationSet.has(x);});
-    r.all.textContent=every?'Clear all':'Select all';
-    r.all.setAttribute('aria-label',(every?'Clear all suburbs in ':'Select all suburbs in ')+g.name);
+    const whole=locationSet.has(g.name);
+    const picked=g.suburbs.filter(function(x){return locationSet.has(x);});
+    setPressed(r.all, whole);
+    r.wrap.classList.toggle('whole-on', whole);
+    r.wrap.classList.toggle('has-picks', !whole && picked.length>0);
+    r.count.textContent=whole?'All':(picked.length?String(picked.length):'');
+    r.count.classList.toggle('has', whole||picked.length>0);
+    r.expand.setAttribute('aria-label','Show suburbs in '+g.name+(whole?', all included':(picked.length?', '+picked.length+' selected':'')));
+    g.suburbs.forEach(function(x){
+      const b=r.chips[x];
+      setPressed(b, whole || locationSet.has(x));
+      b.classList.toggle('included', whole);
+    });
+    r.note.textContent=whole
+      ? 'All of '+g.name+' is selected. Tap a suburb to choose just that suburb instead, or untick “All” to clear.'
+      : 'Tap the suburbs you like, or tick “All” for the whole region.';
   });
+  document.querySelectorAll('.region-other .chip').forEach(function(b){ setPressed(b, locationSet.has(b.dataset.value)); });
 }
+function syncPresetButtons(){ syncRegions(); }
 
-function addLocation(){
-  if(addLocationValue(locInput.value)){ locInput.value=''; hideLocationSuggestions(); }
-  locInput.focus();
-}
+// ── search / add ──
 function hideLocationSuggestions(){ locSuggestions.classList.remove('show'); locSuggestions.textContent=''; }
-
+function searchIndex(){
+  const out=[];
+  REGION_GROUPS.forEach(function(g){ out.push({name:g.name, kind:'region', sub:'Whole region · '+g.suburbs.length+' suburbs'}); });
+  OTHER_REGIONS.forEach(function(x){ out.push({name:x, kind:'region', sub:'Broad area'}); });
+  REGION_GROUPS.forEach(function(g){ g.suburbs.forEach(function(s){ out.push({name:s, kind:'suburb', sub:g.name, group:g}); }); });
+  locationOptions.forEach(function(x){ if(!out.some(function(o){return o.name===x;})) out.push({name:x, kind:'area', sub:'Area'}); });
+  return out;
+}
+const SEARCH_INDEX=searchIndex();
+function statusOf(item){
+  if(locationSet.has(item.name)) return 'Added';
+  if(item.group && locationSet.has(item.group.name)) return 'Included';
+  return '';
+}
+function chooseSuggestion(name){
+  addLocationValue(name);
+  locInput.value=''; hideLocationSuggestions(); locInput.focus();
+}
 function showLocationSuggestions(){
-  const q=locInput.value.trim().toLowerCase();
-  if(q.length<2){ hideLocationSuggestions(); return; }
-  const starts=locationOptions.filter(function(i){return i.toLowerCase().startsWith(q)&&!locationSet.has(i);});
-  const contains=locationOptions.filter(function(i){return !i.toLowerCase().startsWith(q)&&i.toLowerCase().includes(q)&&!locationSet.has(i);});
-  const matches=starts.concat(contains).slice(0,10);
-  if(!matches.length){ hideLocationSuggestions(); return; }
+  const raw=locInput.value.trim();
+  const q=raw.toLowerCase();
+  if(q.length<1){ hideLocationSuggestions(); return; }
+  const starts=SEARCH_INDEX.filter(function(i){return i.name.toLowerCase().startsWith(q);});
+  const contains=SEARCH_INDEX.filter(function(i){return !i.name.toLowerCase().startsWith(q)&&i.name.toLowerCase().includes(q);});
+  const rank=function(i){ return i.kind==='region'?0:1; };
+  const matches=starts.concat(contains).sort(function(a,b){ return (starts.indexOf(a)>=0?0:1)-(starts.indexOf(b)>=0?0:1) || rank(a)-rank(b); }).slice(0,8);
   locSuggestions.textContent='';
   matches.forEach(function(item){
     const d=el('div','location-suggestion');
-    d.dataset.value=item;
-    d.appendChild(document.createTextNode(item));
-    d.appendChild(el('small',null,'Click to add to your brief'));
-    d.addEventListener('mousedown',function(e){
-      e.preventDefault();
-      addLocationValue(item); locInput.value=''; hideLocationSuggestions(); locInput.focus();
-    });
+    d.dataset.value=item.name; d.setAttribute('role','option');
+    const left=el('span','ls-name',item.name);
+    d.appendChild(left);
+    const st=statusOf(item);
+    d.appendChild(el('small',null,st?st+' · '+item.sub:item.sub));
+    if(st) d.classList.add('ls-added');
+    d.addEventListener('mousedown',function(e){ e.preventDefault(); chooseSuggestion(item.name); });
     locSuggestions.appendChild(d);
   });
+  const exact=SEARCH_INDEX.some(function(i){return i.name.toLowerCase()===q;});
+  if(!exact && raw.length>=3 && !starts.length){
+    const d=el('div','location-suggestion ls-custom');
+    d.dataset.value=normaliseLocation(raw); d.dataset.custom='1';
+    d.appendChild(el('span','ls-name','Add “'+normaliseLocation(raw)+'”'));
+    d.appendChild(el('small',null,'Not listed? Add it anyway'));
+    d.addEventListener('mousedown',function(e){ e.preventDefault(); chooseSuggestion(d.dataset.value); });
+    locSuggestions.appendChild(d);
+  }
+  if(!locSuggestions.children.length){ hideLocationSuggestions(); return; }
   locSuggestions.classList.add('show');
 }
 locInput.addEventListener('input',showLocationSuggestions);
@@ -1104,13 +1104,13 @@ locInput.addEventListener('blur',function(){ setTimeout(hideLocationSuggestions,
 locInput.addEventListener('keydown',function(e){
   if(e.key==='Enter'){
     e.preventDefault();
-    const first=locSuggestions.querySelector('.location-suggestion');
-    if(first){ addLocationValue(first.dataset.value); locInput.value=''; hideLocationSuggestions(); }
-    else addLocation();
+    if(!locInput.value.trim()) return;
+    const first=locSuggestions.querySelector('.location-suggestion:not(.ls-custom)') || locSuggestions.querySelector('.location-suggestion');
+    if(first) chooseSuggestion(first.dataset.value);
+    else chooseSuggestion(locInput.value);
   }
   if(e.key==='Escape') hideLocationSuggestions();
 });
-$('loc-add').addEventListener('click',addLocation);
 
 // ── CHIP GROUPS (data-value, aria-pressed, keyboard-native buttons) ───────────
 (function buildPropertyTypes(){
@@ -1345,10 +1345,10 @@ document.querySelectorAll('[data-counter]').forEach(function(b){
 
 // ── FEATURE CARDS (3-state: off / nice to have / must have) ─────────────
 const features=[
-  {icon:'🌊',label:'Views'},{icon:'🏊',label:'Pool'},{icon:'🌿',label:'Yard'},{icon:'💼',label:'Home office'},
-  {icon:'⛵',label:'Boating facilities'},{icon:'🏠',label:'Studio / self-contained'},{icon:'☀️',label:'North-facing'},
-  {icon:'🚶',label:'Walk to shops'},{icon:'🚆',label:'Close to transport'},{icon:'🏫',label:'School catchment'},
-  {icon:'🔒',label:'Private & quiet'},{icon:'🌴',label:'Large land'}
+  {icon:'🌳',label:'Garden / yard'},{icon:'🤫',label:'Quiet street'},{icon:'🏊',label:'Pool'},{icon:'🚆',label:'Close to transport'},
+  {icon:'☕',label:'Walk to shops & cafes'},{icon:'☀️',label:'Natural light'},{icon:'🍽️',label:'Outdoor entertaining'},{icon:'🚪',label:'Level access'},
+  {icon:'💼',label:'Home office'},{icon:'🏫',label:'School catchment'},{icon:'🚗',label:'Lock-up garage'},{icon:'🔒',label:'Privacy'},
+  {icon:'🌊',label:'Views'},{icon:'⛵',label:'Boating facilities'},{icon:'🌴',label:'Large land'},{icon:'🏠',label:'Studio / self-contained'}
 ];
 const featState={};
 const STATE_NAMES=['not selected','nice to have','must have'];
@@ -1518,11 +1518,10 @@ form.addEventListener('submit',async function(ev){
   const payload=buildPayload();
   submitBtn.disabled=true; submitBtn.textContent='Saving…';
   setStatus('Saving your brief…',false);
-  if(window.HBQuiz){
-    Object.assign(payload, HBQuiz.voiceFields());
-    const recPath=await HBQuiz.uploadRecording(payload.id);
-    if(recPath) payload.voice_recording_path=recPath;
-  }
+  // Voice is left out of this version: always a quiz brief, no transcript or recording.
+  payload.brief_method='quiz';
+  payload.voice_transcript=null;
+  payload.voice_recording_path=null;
   const result=await insertWithRetry(payload,function(n){ setStatus('Still saving… trying again (attempt '+(n+1)+' of 3).',false); });
   submitBtn.disabled=false; submitBtn.textContent='Submit my brief →';
   if(!result.ok){
@@ -1664,7 +1663,6 @@ function applySign(){
 
 applySign();
 </script>
-<script src="/parse-brief.js"></script>
 <script src="/quiz-voice.js"></script>
 </body>
 </html>
