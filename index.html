@@ -609,15 +609,11 @@ select,#free-text{border-color:#c9c9c9}
       <div class="q-block">
         <div class="consents">
           <div>
-            <div class="consent-item">
+                        <div class="consent-item">
               <input type="checkbox" id="c-contact" aria-describedby="err-consent" required>
-              <label for="c-contact"><strong>Required:</strong> I'm happy to be contacted about my brief and matching properties, using the methods I chose above. I can update or remove my brief at any time.</label>
+              <label for="c-contact"><strong>Required:</strong> I'm happy to be contacted about on-market and off-market opportunities that meet my requirements by the methods I've selected.</label>
             </div>
             <div class="err" id="err-consent" role="alert" style="margin-left:34px"></div>
-          </div>
-          <div class="consent-item">
-            <input type="checkbox" id="c-marketing">
-            <label for="c-marketing"><strong>Optional:</strong> Send me occasional property news and updates. I can unsubscribe at any time.</label>
           </div>
         </div>
         <p class="submit-note" style="text-align:left;margin-top:16px">We collect this information to match you with suitable properties. See our <a href="/privacy">Privacy Policy and collection notice</a>.</p>
@@ -1459,7 +1455,7 @@ function buildPayload(){
     contact_preferences:groupValues('contact_preferences'),
     consent_contact:$('c-contact').checked,
     consent_share_agents:false,   // Nick-only version: the agent-sharing option is not offered
-    consent_marketing:$('c-marketing').checked,
+    consent_marketing:false,
     source_url:window.location.href,
     source:SUBMISSION_SOURCE,
     user_agent:navigator.userAgent.slice(0,500)
